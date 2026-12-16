@@ -267,7 +267,25 @@ const useLetsencryptServer = () => {
 	return null;
 };
 
+const LETSENCRYPT_PRODUCTION = "https://acme-v02.api.letsencrypt.org/directory";
+const LETSENCRYPT_STAGING = "https://acme-staging-v02.api.letsencrypt.org/directory";
+
+/**
+ * The ACME directory URL Angie's acme_client should use.
+ * LE_SERVER wins, then LE_STAGING, then Let's Encrypt production.
+ *
+ * @returns {string}
+ */
+const getAcmeDirectory = () => {
+	const server = useLetsencryptServer();
+	if (server) {
+		return server;
+	}
+	return useLetsencryptStaging() ? LETSENCRYPT_STAGING : LETSENCRYPT_PRODUCTION;
+};
+
 export {
+	getAcmeDirectory,
 	isCI,
 	configHas,
 	configGet,

@@ -74,6 +74,12 @@
 	"action.view-details": {
 		"defaultMessage": "Lihat Detail"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Konfigurasi Angie Kustom"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Masukkan konfigurasi Angie kustom Anda di sini dengan risiko Anda sendiri!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Log Audit"
 	},
@@ -122,53 +128,44 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Berkas kunci yang dilindungi frasa sandi tidak didukung."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Konten File Kredensial"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Untuk setiap domain (dan domain dasar dari setiap wildcard), delegasikan subdomain _acme-challenge ke server ini dengan record NS, misalnya:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Plugin ini memerlukan file konfigurasi yang berisi token API atau kredensial lain untuk penyedia Anda"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Data ini akan disimpan sebagai teks biasa di database dan dalam file!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Detik Propagasi"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Biarkan kosong untuk menggunakan nilai baku plugin. Jumlah detik menunggu propagasi DNS."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "Penyedia DNS"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Pilih Penyedia..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "Port UDP 53 server ini harus dapat diakses dari internet (publikasikan 53/udp di Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Bagian ini memerlukan pengetahuan tentang Certbot dan plugin DNS-nya. Silakan merujuk dokumentasi plugin terkait."
+		"defaultMessage": "Angie menjawab tantangan DNS-01 dengan server DNS miliknya sendiri. Kredensial API penyedia DNS tidak diperlukan, tetapi DNS harus didelegasikan terlebih dahulu."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Ada server yang ditemukan pada domain ini tetapi tampaknya bukan Nginx Proxy Manager. Pastikan domain Anda mengarah ke IP tempat instance NPM berjalan."
+		"defaultMessage": "Ada server yang ditemukan pada domain ini tetapi tampaknya bukan Angie Proxy Manager. Pastikan domain Anda mengarah ke IP tempat instance APM berjalan."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Gagal memeriksa keterjangkauan karena kesalahan komunikasi dengan site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Tidak ada server yang tersedia pada domain ini. Pastikan domain Anda ada dan mengarah ke IP tempat instance NPM berjalan dan bila perlu port 80 diteruskan di router Anda."
+		"defaultMessage": "Tidak ada server yang tersedia pada domain ini. Pastikan domain Anda ada dan mengarah ke IP tempat instance APM berjalan dan bila perlu port 80 diteruskan di router Anda."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Server Anda dapat dijangkau dan pembuatan sertifikat seharusnya memungkinkan."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Ada server yang ditemukan pada domain ini tetapi mengembalikan kode status tak terduga {code}. Apakah itu server NPM? Pastikan domain Anda mengarah ke IP tempat instance NPM berjalan."
+		"defaultMessage": "Ada server yang ditemukan pada domain ini tetapi mengembalikan kode status tak terduga {code}. Apakah itu server APM? Pastikan domain Anda mengarah ke IP tempat instance APM berjalan."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Ada server yang ditemukan pada domain ini tetapi mengembalikan data yang tidak terduga. Apakah itu server NPM? Pastikan domain Anda mengarah ke IP tempat instance NPM berjalan."
+		"defaultMessage": "Ada server yang ditemukan pada domain ini tetapi mengembalikan data yang tidak terduga. Apakah itu server APM? Pastikan domain Anda mengarah ke IP tempat instance APM berjalan."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Hasil Uji"
 	},
 	"certificates.http.warning": {
 		"defaultMessage": "Domain ini harus sudah dikonfigurasi agar mengarah ke instalasi ini."
+	},
+	"certificates.key-type-description": {
+		"defaultMessage": "Sertifikat Let's Encrypt selalu diterbitkan dengan kunci ECDSA P-384 dan diperpanjang secara otomatis oleh Angie."
+	},
+	"certificates.key-type-ecdsa": {
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "dengan Let's Encrypt"
@@ -344,9 +341,6 @@
 	"expires.on": {
 		"defaultMessage": "Kedaluwarsa: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork saya di GitHub"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blokir Eksploit Umum"
 	},
@@ -388,12 +382,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Masuk ke akun Anda"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Konfigurasi Nginx Kustom"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Masukkan konfigurasi Nginx kustom Anda di sini dengan risiko Anda sendiri!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Anda tidak memiliki akses untuk melihat ini."
@@ -579,7 +567,7 @@
 		"defaultMessage": "Halaman Ucapan Selamat"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Apa yang ditampilkan saat Nginx diakses dengan Host yang tidak dikenal"
+		"defaultMessage": "Apa yang ditampilkan saat Angie diakses dengan Host yang tidak dikenal"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "HTML Kustom"
@@ -628,9 +616,6 @@
 	},
 	"test": {
 		"defaultMessage": "Uji"
-	},
-	"update-available": {
-		"defaultMessage": "Pembaruan Tersedia: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Pengguna"

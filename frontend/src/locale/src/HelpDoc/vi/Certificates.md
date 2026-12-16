@@ -1,19 +1,20 @@
 ## Trợ giúp về chứng chỉ
 
+Chứng chỉ Let's Encrypt được yêu cầu và gia hạn bởi mô-đun ACME tích hợp sẵn của Angie. Chứng chỉ luôn dùng khóa ECDSA P-384 và được tự động gia hạn khoảng 30 ngày trước khi hết hạn.
+
 ### Chứng chỉ HTTP
 
-Chứng chỉ xác thực qua HTTP nghĩa là máy chủ của Let's Encrypt sẽ truy cập vào tên miền của bạn qua HTTP (không phải HTTPS!). Nếu kiểm tra thành công, chứng chỉ sẽ được cấp.
+Chứng chỉ xác thực qua HTTP nghĩa là máy chủ của Let's Encrypt sẽ truy cập vào tên miền của bạn qua HTTP (không phải HTTPS!) trên cổng 80. Nếu kiểm tra thành công, chứng chỉ sẽ được cấp. Angie tự trả lời các yêu cầu này.
 
-Với phương thức này, bạn phải tạo trước một _máy chủ proxy_ cho tên miền, truy cập được qua HTTP và trỏ về máy chủ Nginx này.
-Sau khi chứng chỉ được cấp, bạn có thể chỉnh sửa _máy chủ proxy_ để dùng chứng chỉ đó cho kết nối HTTPS.
-Tuy nhiên, _máy chủ proxy_ vẫn phải truy cập được qua HTTP thì chứng chỉ mới gia hạn được.
+Với phương thức này, tên miền của bạn phải trỏ về máy chủ này và cổng 80 phải truy cập được từ internet.
+Bạn không cần tạo _máy chủ proxy_ trước, và các máy chủ bắt buộc HTTPS vẫn hoạt động bình thường.
 
 Phương thức này _không hỗ trợ_ tên miền wildcard (ví dụ `*.example.com`).
 
 ### Chứng chỉ DNS
 
-Chứng chỉ xác thực qua DNS yêu cầu bạn dùng plugin của nhà cung cấp DNS.
-Plugin sẽ tạo các bản ghi tạm thời cho tên miền của bạn, sau đó Let's Encrypt truy vấn các bản ghi này để xác nhận bạn là chủ sở hữu. Nếu hợp lệ, chứng chỉ sẽ được cấp.
+Chứng chỉ xác thực qua DNS được xác nhận bởi máy chủ DNS tích hợp sẵn của Angie, nên không cần tài khoản hay khóa API của nhà cung cấp DNS.
+Hãy ủy quyền tên miền con `_acme-challenge` của mỗi tên miền cho máy chủ này bằng bản ghi NS và đảm bảo cổng UDP 53 của máy chủ này truy cập được từ internet.
 
 Bạn không cần tạo _máy chủ proxy_ trước khi yêu cầu loại chứng chỉ này, cũng không cần cấu hình _máy chủ proxy_ cho truy cập HTTP.
 

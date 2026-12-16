@@ -76,8 +76,8 @@
 		"meta": {
 			"type": "object",
 			"example": {
-				"nginx_online": true,
-				"nginx_err": null
+				"angie_online": true,
+				"angie_err": null
 			}
 		},
 		"allow_websocket_upgrade": {

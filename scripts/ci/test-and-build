@@ -3,7 +3,7 @@
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$DIR/../.common.sh"
 
-TESTING_IMAGE=nginxproxymanager/nginx-full:certbot-node
+TESTING_IMAGE=node:22-alpine
 docker pull "${TESTING_IMAGE}"
 
 # Test
@@ -12,13 +12,13 @@ docker run --rm \
 	-v "$(pwd)/backend:/app" \
 	-w /app \
 	"${TESTING_IMAGE}" \
-	sh -c 'yarn install && yarn lint . && yarn test && rm -rf node_modules'
+	sh -c 'apk add --no-cache python3 make g++ >/dev/null && yarn install && yarn lint . && node --test test/*.test.js && rm -rf node_modules'
 echo -e "${BLUE}❯ ${GREEN}Testing Complete${RESET}"
 
 # Build
 echo -e "${BLUE}❯ ${CYAN}Building ...${RESET}"
 docker build --pull --no-cache --compress \
-	-t "${IMAGE:-nginx-proxy-manager}:${BRANCH_LOWER:-unknown}-ci-${BUILD_NUMBER:-0000}" \
+	-t "${IMAGE:-angie-proxy-manager}:${BRANCH_LOWER:-unknown}-ci-${BUILD_NUMBER:-0000}" \
 	-f docker/Dockerfile \
 	--progress=plain \
 	--build-arg TARGETPLATFORM=linux/amd64 \
@@ -29,4 +29,4 @@ docker build --pull --no-cache --compress \
 	.
 echo -e "${BLUE}❯ ${GREEN}Building Complete${RESET}"
 
-python3 test/host-header-smoke.py "${IMAGE:-nginx-proxy-manager}:${BRANCH_LOWER:-unknown}-ci-${BUILD_NUMBER:-0000}"
+python3 test/host-header-smoke.py "${IMAGE:-angie-proxy-manager}:${BRANCH_LOWER:-unknown}-ci-${BUILD_NUMBER:-0000}"

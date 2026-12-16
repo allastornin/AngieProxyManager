@@ -6,7 +6,7 @@ import redirectionHostModel from "../models/redirection_host.js";
 import internalAuditLog from "./audit-log.js";
 import internalCertificate from "./certificate.js";
 import internalHost from "./host.js";
-import internalNginx from "./nginx.js";
+import internalAngie from "./angie.js";
 
 const omissions = () => {
 	return ["is_deleted"];
@@ -100,8 +100,8 @@ const internalRedirectionHost = {
 				});
 			})
 			.then((row) => {
-				// Configure nginx
-				return internalNginx.configure(redirectionHostModel, "redirection_host", row).then(() => {
+				// Configure angie
+				return internalAngie.configure(redirectionHostModel, "redirection_host", row).then(() => {
 					return row;
 				});
 			})
@@ -227,8 +227,8 @@ const internalRedirectionHost = {
 						expand: ["owner", "certificate"],
 					})
 					.then((row) => {
-						// Configure nginx
-						return internalNginx
+						// Configure angie
+						return internalAngie
 							.configure(redirectionHostModel, "redirection_host", row)
 							.then((new_meta) => {
 								row.meta = new_meta;
@@ -307,9 +307,9 @@ const internalRedirectionHost = {
 						is_deleted: 1,
 					})
 					.then(() => {
-						// Delete Nginx Config
-						return internalNginx.deleteConfig("redirection_host", row).then(() => {
-							return internalNginx.reload();
+						// Delete Angie Config
+						return internalAngie.deleteConfig("redirection_host", row).then(() => {
+							return internalAngie.reload();
 						});
 					})
 					.then(() => {
@@ -360,8 +360,8 @@ const internalRedirectionHost = {
 						enabled: 1,
 					})
 					.then(() => {
-						// Configure nginx
-						return internalNginx.configure(redirectionHostModel, "redirection_host", row);
+						// Configure angie
+						return internalAngie.configure(redirectionHostModel, "redirection_host", row);
 					})
 					.then(() => {
 						// Add to audit log
@@ -408,9 +408,9 @@ const internalRedirectionHost = {
 						enabled: 0,
 					})
 					.then(() => {
-						// Delete Nginx Config
-						return internalNginx.deleteConfig("redirection_host", row).then(() => {
-							return internalNginx.reload();
+						// Delete Angie Config
+						return internalAngie.deleteConfig("redirection_host", row).then(() => {
+							return internalAngie.reload();
 						});
 					})
 					.then(() => {

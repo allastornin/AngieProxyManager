@@ -7,18 +7,15 @@ assignees: ''
 
 ---
 <!--
- 
+
 Are you in the right place?
-- If you are looking for support on how to get your upstream server forwarding, please consider asking the community on Reddit.
-- If you are writing code changes to contribute and need to ask about the internals of the software, Gitter is the best place to ask.
-- If you think you found a bug with NPM (not Nginx, or your upstream server or MySql) then you are in the *right place.*
+- If you need help getting your upstream service to work behind the proxy, please use GitHub Discussions.
+- If you think you found a bug in Angie Proxy Manager (not in your upstream server or database), you are in the *right place.*
 
 -->
 
 **Checklist**
-- Have you pulled and found the error with `jc21/nginx-proxy-manager:latest` docker image?
-  - Yes / No
-- Are you sure you're not using someone else's docker image?
+- Have you reproduced the error with the latest `ghcr.io/allastornin/angie-proxy-manager:latest` image?
   - Yes / No
 - Have you searched for similar issues (both open and closed)?
   - Yes / No
@@ -27,8 +24,8 @@ Are you in the right place?
 <!-- A clear and concise description of what the bug is. -->
 
 
-**Nginx Proxy Manager Version**
-<!-- What version of Nginx Proxy Manager is reported on the login page? -->
+**Angie Proxy Manager Version**
+<!-- What version is shown on the login page? -->
 
 
 **To Reproduce**
@@ -48,8 +45,8 @@ Steps to reproduce the behavior:
 
 
 **Operating System**
-<!-- Please specify if using a Rpi, Mac, orchestration tool or any other setups that might affect the reproduction of this error. -->
+<!-- Please specify if using a Raspberry Pi, Mac, orchestration tool or any other setup that might affect the reproduction of this error. -->
 
 
 **Additional context**
-<!-- Add any other context about the problem here, docker version, browser version, logs if applicable to the problem. Too much info is better than too little. -->
+<!-- Docker version, browser version, logs (backend log and the "Angie / ACME" log for certificate problems). Too much info is better than too little. -->

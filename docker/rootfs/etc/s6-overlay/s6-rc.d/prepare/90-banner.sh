@@ -6,13 +6,14 @@ set +x
 
 echo "
 -------------------------------------
- _   _ ____  __  __
-| \ | |  _ \|  \/  |
-|  \| | |_) | |\/| |
-| |\  |  __/| |  | |
-|_| \_|_|   |_|  |_|
+    _    ____  __  __
+   / \  |  _ \|  \/  |
+  / _ \ | |_) | |\/| |
+ / ___ \|  __/| |  | |
+/_/   \_\_|   |_|  |_|
+ Angie Proxy Manager
 -------------------------------------
-User:  $NPMUSER PUID:$PUID ID:$(id -u "$NPMUSER") GROUP:$(id -g "$NPMUSER")
-Group: $NPMGROUP PGID:$PGID ID:$(get_group_id "$NPMGROUP")
+User:  $APMUSER PUID:$PUID ID:$(id -u "$APMUSER") GROUP:$(id -g "$APMUSER")
+Group: $APMGROUP PGID:$PGID ID:$(get_group_id "$APMGROUP")
 -------------------------------------
 "

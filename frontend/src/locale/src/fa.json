@@ -134,6 +134,12 @@
 	"action.view-details": {
 		"defaultMessage": "مشاهده جزئیات"
 	},
+	"angie-config.label": {
+		"defaultMessage": "پیکربندی سفارشی Angie"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# پیکربندی سفارشی Angie را با مسئولیت خودتان اینجا وارد کنید!"
+	},
 	"auditlogs": {
 		"defaultMessage": "گزارش‌های ممیزی (Audit Logs)"
 	},
@@ -182,65 +188,47 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "فایل‌های کلید خصوصیِ محافظت‌شده با رمز عبور پشتیبانی نمی‌شوند."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "محتوای فایل اعتبارنامه‌ها"
+	"certificates.dns.delegation": {
+		"defaultMessage": "برای هر دامنه (و دامنهٔ پایهٔ هر Wildcard)، زیردامنهٔ _acme-challenge را با یک رکورد NS به این سرور واگذار کنید؛ برای مثال:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "این افزونه به یک فایل پیکربندی شامل API Token یا سایر اعتبارنامه‌های ارائه‌دهندهٔ شما نیاز دارد."
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "این اطلاعات به‌صورت متن ساده (Plain Text) در پایگاه داده و یک فایل ذخیره می‌شوند!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "زمان انتشار DNS (ثانیه)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "برای استفاده از مقدار پیش‌فرض افزونه، این فیلد را خالی بگذارید. این مقدار مدت انتظار برای انتشار DNS را برحسب ثانیه مشخص می‌کند."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "ارائه‌دهندهٔ DNS"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "یک ارائه‌دهندهٔ DNS انتخاب کنید..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "پورت UDP 53 این سرور باید از اینترنت در دسترس باشد (در Docker پورت 53/udp را منتشر کنید)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "این بخش نیازمند آشنایی با Certbot و افزونه‌های DNS آن است. لطفاً مستندات افزونهٔ مربوطه را بررسی کنید."
+		"defaultMessage": "Angie با سرور DNS داخلی خود به چالش DNS-01 پاسخ می‌دهد. به اطلاعات API ارائه‌دهندهٔ DNS نیازی نیست، اما ابتدا باید DNS را واگذار کنید."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "در این دامنه یک سرور پیدا شد، اما به نظر نمی‌رسد Nginx Proxy Manager باشد. مطمئن شوید دامنه به IP سروری اشاره می‌کند که NPM روی آن اجرا می‌شود."
+		"defaultMessage": "در این دامنه یک سرور پیدا شد، اما به نظر نمی‌رسد Angie Proxy Manager باشد. مطمئن شوید دامنه به IP سروری اشاره می‌کند که APM روی آن اجرا می‌شود."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "بررسی دسترسی‌پذیری به‌دلیل خطای ارتباط با site24x7.com انجام نشد."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "هیچ سروری در این دامنه در دسترس نیست. مطمئن شوید دامنه وجود دارد، به IP سروری اشاره می‌کند که NPM روی آن اجرا می‌شود و در صورت نیاز پورت 80 روی روتر به این سرور فوروارد شده است."
+		"defaultMessage": "هیچ سروری در این دامنه در دسترس نیست. مطمئن شوید دامنه وجود دارد، به IP سروری اشاره می‌کند که APM روی آن اجرا می‌شود و در صورت نیاز پورت 80 روی روتر به این سرور فوروارد شده است."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "سرور شما در دسترس است و صدور گواهی باید امکان‌پذیر باشد."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "در این دامنه یک سرور پیدا شد، اما کد وضعیت غیرمنتظرهٔ {code} را برگرداند. آیا این سرور NPM است؟ مطمئن شوید دامنه به IP سروری اشاره می‌کند که NPM روی آن اجرا می‌شود."
+		"defaultMessage": "در این دامنه یک سرور پیدا شد، اما کد وضعیت غیرمنتظرهٔ {code} را برگرداند. آیا این سرور APM است؟ مطمئن شوید دامنه به IP سروری اشاره می‌کند که APM روی آن اجرا می‌شود."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "در این دامنه یک سرور پیدا شد، اما دادهٔ غیرمنتظره‌ای برگرداند. آیا این سرور NPM است؟ مطمئن شوید دامنه به IP سروری اشاره می‌کند که NPM روی آن اجرا می‌شود."
+		"defaultMessage": "در این دامنه یک سرور پیدا شد، اما دادهٔ غیرمنتظره‌ای برگرداند. آیا این سرور APM است؟ مطمئن شوید دامنه به IP سروری اشاره می‌کند که APM روی آن اجرا می‌شود."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "نتایج تست"
 	},
 	"certificates.http.warning": {
-		"defaultMessage": "این دامنه‌ها باید از قبل طوری تنظیم شده باشند که به این Nginx Proxy Manager اشاره کنند."
+		"defaultMessage": "این دامنه‌ها باید از قبل طوری تنظیم شده باشند که به این Angie Proxy Manager اشاره کنند."
 	},
 	"certificates.key-type": {
 		"defaultMessage": "نوع کلید"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA سازگاری گسترده‌تری دارد؛ ECDSA سریع‌تر و امن‌تر است، اما ممکن است در سیستم‌های قدیمی پشتیبانی نشود."
+		"defaultMessage": "گواهی‌های Let's Encrypt همیشه با کلید ECDSA P-384 صادر می‌شوند و Angie آن‌ها را به‌طور خودکار تمدید می‌کند."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "از طریق Let's Encrypt"
@@ -422,9 +410,6 @@
 	"expires.on": {
 		"defaultMessage": "انقضا: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork در GitHub"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "مسدودسازی اکسپلویت‌های رایج"
 	},
@@ -465,7 +450,7 @@
 		"defaultMessage": "در حال بارگذاری…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "دارای پیکربندی سفارشی Nginx"
+		"defaultMessage": "دارای پیکربندی سفارشی Angie"
 	},
 	"location.filter": {
 		"defaultMessage": "فیلتر بر اساس مسیر یا مقصد"
@@ -487,12 +472,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "ورود به حساب کاربری"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "پیکربندی سفارشی Nginx"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# پیکربندی سفارشی Nginx را با مسئولیت خودتان اینجا وارد کنید!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "شما دسترسی لازم برای مشاهده این مورد را ندارید."
@@ -678,7 +657,7 @@
 		"defaultMessage": "صفحه تبریک"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "مشخص می‌کند وقتی Nginx درخواستی با Host ناشناخته دریافت می‌کند چه چیزی نمایش داده شود."
+		"defaultMessage": "مشخص می‌کند وقتی Angie درخواستی با Host ناشناخته دریافت می‌کند چه چیزی نمایش داده شود."
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "HTML سفارشی"
@@ -727,9 +706,6 @@
 	},
 	"test": {
 		"defaultMessage": "تست"
-	},
-	"update-available": {
-		"defaultMessage": "به‌روزرسانی موجود است: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "کاربر"

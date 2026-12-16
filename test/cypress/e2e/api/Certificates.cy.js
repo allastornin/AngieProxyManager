@@ -23,13 +23,13 @@ describe('Certificates endpoints', () => {
 	it('Validate custom certificate', () => {
 		cy.task('backendApiPostFiles', {
 			token: token,
-			path:  '/api/nginx/certificates/validate',
+			path:  '/api/angie/certificates/validate',
 			files:  {
 				certificate: certFile,
 				certificate_key: keyFile,
 			},
 		}).then((data) => {
-			cy.validateSwaggerSchema('post', 200, '/nginx/certificates/validate', data);
+			cy.validateSwaggerSchema('post', 200, '/angie/certificates/validate', data);
 			expect(data).to.have.property('certificate');
 			expect(data).to.have.property('certificate_key');
 		});
@@ -37,7 +37,7 @@ describe('Certificates endpoints', () => {
 
 	it('Unauthenticated user cannot validate custom certificate', () => {
 		cy.task('backendApiPostFiles', {
-			path:          '/api/nginx/certificates/validate',
+			path:          '/api/angie/certificates/validate',
 			files:         {
 				certificate:     certFile,
 				certificate_key: keyFile,
@@ -79,7 +79,7 @@ describe('Certificates endpoints', () => {
 			cy.getToken(null, {identity: viewer.email, secret: viewer.secret}).then((viewerToken) => {
 				cy.task('backendApiPostFiles', {
 					token:         viewerToken,
-					path:          '/api/nginx/certificates/validate',
+					path:          '/api/angie/certificates/validate',
 					files:         {
 						certificate:     certFile,
 						certificate_key: keyFile,
@@ -96,35 +96,35 @@ describe('Certificates endpoints', () => {
 		// Create custom cert
 		cy.task('backendApiPost', {
 			token: token,
-			path:  '/api/nginx/certificates',
+			path:  '/api/angie/certificates',
 			data:  {
 				provider: "other",
 				nice_name: "Test Certificate",
 			},
 		}).then((data) => {
-			cy.validateSwaggerSchema('post', 201, '/nginx/certificates', data);
+			cy.validateSwaggerSchema('post', 201, '/angie/certificates', data);
 			expect(data).to.have.property('id');
 			certID = data.id;
 
 			// Upload files
 			cy.task('backendApiPostFiles', {
 				token: token,
-				path:  `/api/nginx/certificates/${certID}/upload`,
+				path:  `/api/angie/certificates/${certID}/upload`,
 				files:  {
 					certificate: certFile,
 					certificate_key: keyFile,
 				},
 			}).then((data) => {
-				cy.validateSwaggerSchema('post', 200, '/nginx/certificates/{certID}/upload', data);
+				cy.validateSwaggerSchema('post', 200, '/angie/certificates/{certID}/upload', data);
 				expect(data).to.have.property('certificate');
 				expect(data).to.have.property('certificate_key');
 
 				// Get all certs
 				cy.task('backendApiGet', {
 					token: token,
-					path:  '/api/nginx/certificates?expand=owner'
+					path:  '/api/angie/certificates?expand=owner'
 				}).then((data) => {
-					cy.validateSwaggerSchema('get', 200, '/nginx/certificates', data);
+					cy.validateSwaggerSchema('get', 200, '/angie/certificates', data);
 					expect(data.length).to.be.greaterThan(0);
 					const cert = data.find((c) => c.id === certID);
 					expect(cert.meta).to.have.property('certificate');
@@ -133,9 +133,9 @@ describe('Certificates endpoints', () => {
 					// Delete cert
 					cy.task('backendApiDelete', {
 						token: token,
-						path:  `/api/nginx/certificates/${certID}`
+						path:  `/api/angie/certificates/${certID}`
 					}).then((data) => {
-						cy.validateSwaggerSchema('delete', 200, '/nginx/certificates/{certID}', data);
+						cy.validateSwaggerSchema('delete', 200, '/angie/certificates/{certID}', data);
 						expect(data).to.be.equal(true);
 					});
 				});
@@ -146,7 +146,7 @@ describe('Certificates endpoints', () => {
 	it('Certificate in use by a host cannot be deleted', () => {
 		cy.task('backendApiPost', {
 			token: token,
-			path:  '/api/nginx/certificates',
+			path:  '/api/angie/certificates',
 			data:  {
 				provider:  'other',
 				nice_name: 'In Use Certificate',
@@ -154,7 +154,7 @@ describe('Certificates endpoints', () => {
 		}).then((cert) => {
 			cy.task('backendApiPostFiles', {
 				token: token,
-				path:  `/api/nginx/certificates/${cert.id}/upload`,
+				path:  `/api/angie/certificates/${cert.id}/upload`,
 				files: {
 					certificate:     certFile,
 					certificate_key: keyFile,
@@ -162,7 +162,7 @@ describe('Certificates endpoints', () => {
 			}).then(() => {
 				cy.task('backendApiPost', {
 					token: token,
-					path:  '/api/nginx/proxy-hosts',
+					path:  '/api/angie/proxy-hosts',
 					data:  {
 						domain_names:   ['cert-in-use.example.com'],
 						forward_scheme: 'http',
@@ -184,10 +184,10 @@ describe('Certificates endpoints', () => {
 				}).then((host) => {
 					cy.task('backendApiDelete', {
 						token:         token,
-						path:          `/api/nginx/certificates/${cert.id}`,
+						path:          `/api/angie/certificates/${cert.id}`,
 						returnOnError: true,
 					}).then((data) => {
-						cy.validateSwaggerSchema('delete', 400, '/nginx/certificates/{certID}', data);
+						cy.validateSwaggerSchema('delete', 400, '/angie/certificates/{certID}', data);
 						expect(data.error.code).to.equal(400);
 						expect(data.error.message).to.contain('in use by 1 proxy host');
 					});
@@ -195,7 +195,7 @@ describe('Certificates endpoints', () => {
 					// Still there
 					cy.task('backendApiGet', {
 						token: token,
-						path:  `/api/nginx/certificates/${cert.id}`,
+						path:  `/api/angie/certificates/${cert.id}`,
 					}).then((data) => {
 						expect(data.id).to.equal(cert.id);
 					});
@@ -203,11 +203,11 @@ describe('Certificates endpoints', () => {
 					// Once the host no longer uses it, it can be deleted
 					cy.task('backendApiDelete', {
 						token: token,
-						path:  `/api/nginx/proxy-hosts/${host.id}`,
+						path:  `/api/angie/proxy-hosts/${host.id}`,
 					});
 					cy.task('backendApiDelete', {
 						token: token,
-						path:  `/api/nginx/certificates/${cert.id}`,
+						path:  `/api/angie/certificates/${cert.id}`,
 					}).then((data) => {
 						expect(data).to.be.equal(true);
 					});
@@ -219,7 +219,7 @@ describe('Certificates endpoints', () => {
 	it('Request Certificate - CVE-2024-46256/CVE-2024-46257', () => {
 		cy.task('backendApiPost', {
 			token: token,
-			path:  '/api/nginx/certificates',
+			path:  '/api/angie/certificates',
 			data:  {
 				domain_names: ['test.com"||echo hello-world||\\\\n test.com"'],
 				meta:         {
@@ -229,7 +229,7 @@ describe('Certificates endpoints', () => {
 			},
 			returnOnError: true,
 		}).then((data) => {
-			cy.validateSwaggerSchema('post', 400, '/nginx/certificates', data);
+			cy.validateSwaggerSchema('post', 400, '/angie/certificates', data);
 			expect(data).to.have.property('error');
 			expect(data.error).to.have.property('message');
 			expect(data.error).to.have.property('code');

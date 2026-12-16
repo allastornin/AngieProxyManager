@@ -6,9 +6,10 @@ import internalRedirectionHost from "./redirection-host.js";
 import internalStream from "./stream.js";
 
 const SYSTEM_LOG_FILE = "/data/logs/backend.log";
-const LETSENCRYPT_LOG_FILE = "/data/logs/letsencrypt.log";
+// Angie logs its ACME client (Let's Encrypt) activity to the main error log
+const LETSENCRYPT_LOG_FILE = "/data/logs/fallback_error.log";
 
-// Matches the access_log/error_log paths written by the nginx templates
+// Matches the access_log/error_log paths written by the angie templates
 // (see backend/templates/{proxy_host,redirection_host,dead_host,stream}.conf).
 // This is a fixed, server-side lookup table - a host log path is always derived
 // from a validated `host_type` enum + numeric `host_id`, never from a client-supplied
@@ -102,7 +103,7 @@ const readLastLines = async (filePath, maxLines) => {
  * fixed, absolute path of the log file on disk. Throws if the combination
  * isn't a recognised source.
  *
- * `channel` ("access" | "error") picks which of the two log files nginx writes
+ * `channel` ("access" | "error") picks which of the two log files angie writes
  * per host - it's deliberately not named "stream" to avoid confusion with the
  * "stream" host_type (TCP/UDP stream hosts).
  *
@@ -158,7 +159,7 @@ const internalLogViewer = {
 
 		return {
 			system: { label: "System" },
-			letsencrypt: { label: "Let's Encrypt" },
+			letsencrypt: { label: "Angie / ACME" },
 			hosts: {
 				proxy: toHostOptions(proxyHosts),
 				redirection: toHostOptions(redirectionHosts),
@@ -205,7 +206,7 @@ const internalLogViewer = {
 		let outputLines = result.lines;
 
 		// Only the system log is written in our own "LEVEL   [scope]" format - level
-		// filtering on nginx/certbot lines would just match nothing and look like an
+		// filtering on angie/certbot lines would just match nothing and look like an
 		// empty log, so the filter is a no-op for any other source.
 		if (data.type === "system" && data.level) {
 			const needle = ` ${data.level.toUpperCase().padEnd(7)} `;

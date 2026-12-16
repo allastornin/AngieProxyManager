@@ -5,19 +5,19 @@ services:
     environment:
       DB_MYSQL_HOST: 'db-mysql'
       DB_MYSQL_PORT: '3306'
-      DB_MYSQL_USER: 'npm'
-      DB_MYSQL_PASSWORD: 'npmpass'
-      DB_MYSQL_NAME: 'npm'
+      DB_MYSQL_USER: 'apm'
+      DB_MYSQL_PASSWORD: 'apmpass'
+      DB_MYSQL_NAME: 'apm'
     depends_on:
       - db-mysql
 
   db-mysql:
-    image: jc21/mariadb-aria
+    image: mariadb:11
     environment:
-      MYSQL_ROOT_PASSWORD: 'npm'
-      MYSQL_DATABASE: 'npm'
-      MYSQL_USER: 'npm'
-      MYSQL_PASSWORD: 'npmpass'
+      MARIADB_ROOT_PASSWORD: 'apm'
+      MARIADB_DATABASE: 'apm'
+      MARIADB_USER: 'apm'
+      MARIADB_PASSWORD: 'apmpass'
       MARIADB_AUTO_UPGRADE: '1'
     volumes:
       - mysql_vol:/var/lib/mysql

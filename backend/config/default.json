@@ -2,9 +2,9 @@
   "database": {
     "engine": "mysql2",
     "host": "db",
-    "name": "npm",
-    "user": "npm",
-    "password": "npm",
+    "name": "apm",
+    "user": "apm",
+    "password": "apm",
     "port": 3306
   }
 }

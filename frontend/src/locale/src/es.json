@@ -74,6 +74,12 @@
 	"action.view-details": {
 		"defaultMessage": "Ver Detalles"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Configuración Personalizada de Angie"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# ¡Introduce aquí tu configuración personalizada de Angie bajo tu propio riesgo!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Registros de Auditoría"
 	},
@@ -122,47 +128,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "No se admiten archivos de claves protegidos con contraseña."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Contenido del Archivo de Credenciales"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Para cada dominio (y el dominio base de cada comodín), delega el subdominio _acme-challenge a este servidor con un registro NS, por ejemplo:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Este plugin requiere un archivo de configuración que contenga un token de API u otras credenciales para tu proveedor"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "¡Estos datos se almacenarán como texto plano en la base de datos y en un archivo!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Segundos de Propagación"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Dejar vacío para usar el valor predeterminado del plugin. Número de segundos a esperar para la propagación DNS."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "Proveedor DNS"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Selecciona un Proveedor..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "El puerto UDP 53 de este servidor debe ser accesible desde internet (publica 53/udp en Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Esta sección requiere algunos conocimientos sobre Certbot y sus plugins DNS. Consulta la documentación de los plugins respectivos."
+		"defaultMessage": "Angie responde al desafío DNS-01 con su propio servidor DNS. No se necesitan credenciales de API del proveedor de DNS, pero primero hay que delegar el DNS."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Se encontró un servidor en este dominio pero no parece ser Nginx Proxy Manager. Asegúrate de que tu dominio apunte a la IP donde se está ejecutando tu instancia de NPM."
+		"defaultMessage": "Se encontró un servidor en este dominio pero no parece ser Angie Proxy Manager. Asegúrate de que tu dominio apunte a la IP donde se está ejecutando tu instancia de APM."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "No se pudo verificar la accesibilidad debido a un error de comunicación con site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "No hay ningún servidor disponible en este dominio. Asegúrate de que tu dominio existe y apunta a la IP donde se está ejecutando tu instancia de NPM y, si es necesario, que el puerto 80 esté redirigido en tu router."
+		"defaultMessage": "No hay ningún servidor disponible en este dominio. Asegúrate de que tu dominio existe y apunta a la IP donde se está ejecutando tu instancia de APM y, si es necesario, que el puerto 80 esté redirigido en tu router."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Tu servidor es accesible y debería ser posible crear certificados."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Se encontró un servidor en este dominio pero devolvió un código de estado inesperado {code}. ¿Es el servidor NPM? Asegúrate de que tu dominio apunte a la IP donde se está ejecutando tu instancia de NPM."
+		"defaultMessage": "Se encontró un servidor en este dominio pero devolvió un código de estado inesperado {code}. ¿Es el servidor APM? Asegúrate de que tu dominio apunte a la IP donde se está ejecutando tu instancia de APM."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Se encontró un servidor en este dominio pero devolvió datos inesperados. ¿Es el servidor NPM? Asegúrate de que tu dominio apunte a la IP donde se está ejecutando tu instancia de NPM."
+		"defaultMessage": "Se encontró un servidor en este dominio pero devolvió datos inesperados. ¿Es el servidor APM? Asegúrate de que tu dominio apunte a la IP donde se está ejecutando tu instancia de APM."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Resultados de la Prueba"
@@ -174,13 +165,10 @@
 		"defaultMessage": "Tipo de Clave"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA es ampliamente compatible, ECDSA es más rápido y seguro pero puede no ser compatible con sistemas antiguos"
+		"defaultMessage": "Los certificados de Let's Encrypt siempre se emiten con una clave ECDSA P-384 y Angie los renueva automáticamente."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "con Let's Encrypt"
@@ -356,9 +344,6 @@
 	"expires.on": {
 		"defaultMessage": "Expira: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Bifúrcame en Github"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Bloquear Exploits Comunes"
 	},
@@ -400,12 +385,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Inicia sesión en tu cuenta"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Configuración Personalizada de Nginx"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# ¡Introduce aquí tu configuración personalizada de Nginx bajo tu propio riesgo!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "No tienes acceso para ver esto."
@@ -591,7 +570,7 @@
 		"defaultMessage": "Página de Felicitaciones"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Qué mostrar cuando Nginx recibe un Host desconocido"
+		"defaultMessage": "Qué mostrar cuando Angie recibe un Host desconocido"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "HTML Personalizado"

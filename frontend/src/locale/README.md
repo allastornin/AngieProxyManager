@@ -6,8 +6,7 @@ It's highly recommended that you spin up a development instance of this project
 on your docker capable server. It's pretty easy:
 
 ```bash
-git clone https://github.com/NginxProxyManager/nginx-proxy-manager.git
-cd nginx-proxy-manager
+cd <path to your APM checkout>
 ./scripts/start-dev -f
 ```
 

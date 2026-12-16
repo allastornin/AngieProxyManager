@@ -44,15 +44,15 @@ class Backend(http.server.BaseHTTPRequestHandler):
         pass
 
 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-context.load_cert_chain("/data/custom_ssl/npm-999/fullchain.pem",
-                        "/data/custom_ssl/npm-999/privkey.pem")
+context.load_cert_chain("/data/custom_ssl/apm-999/fullchain.pem",
+                        "/data/custom_ssl/apm-999/privkey.pem")
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 19443), Backend)
 server.socket = context.wrap_socket(server.socket, server_side=True)
 server.serve_forever()
 '''
 
 RENDER = r'''
-import nginx from "./internal/nginx.js";
+import angie from "./internal/angie.js";
 
 const host = {
     id: 999, enabled: true, domain_names: ["host-port.example.test", "[::1]"],
@@ -63,13 +63,25 @@ const host = {
     advanced_config: "", locations: [{path: "/custom/", advanced_config: "",
         forward_scheme: "https", forward_host: "127.0.0.1", forward_port: 19443}]
 };
-await nginx.generateConfig("proxy_host", host);
+await angie.generateConfig("proxy_host", host);
 process.exit(0);
 '''
 
 
 def docker(*args, **kwargs):
     return subprocess.check_output(["docker", *args], text=True, **kwargs).strip()
+
+
+# The image has no Python: the request client and the synthetic upstream run in a helper
+# container that shares the tested container's network namespace and /data volume.
+HELPER_IMAGE = "python:3.12-slim"
+
+
+def helper(container, *args, interactive=False, helper_name=None):
+    return ["docker", "run", "--rm", *(["-i"] if interactive else []),
+            *(["--name", helper_name] if helper_name else []),
+            "--network", f"container:{container}", "--volumes-from", container,
+            HELPER_IMAGE, *args]
 
 
 # Keep all traffic on the tested container's loopback interface so this also
@@ -111,8 +123,9 @@ def request(container, tls=False, path="/", method="GET", headers=None, body=Non
     payload = {"tls": tls, "path": path, "method": method, "headers": headers or {},
                "body": body, "admin": admin, "http10": http10}
     try:
-        result = json.loads(docker("exec", "-i", container, "python3", "-S", "-c", REQUEST,
-                                   input=json.dumps(payload), stderr=subprocess.DEVNULL, timeout=15))
+        result = json.loads(subprocess.check_output(
+            helper(container, "python3", "-S", "-c", REQUEST, interactive=True), text=True,
+            input=json.dumps(payload), stderr=subprocess.DEVNULL, timeout=15).strip())
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
         raise OSError("Request inside the tested container failed") from error
     return result["status"], result["headers"], base64.b64decode(result["body"])
@@ -138,12 +151,11 @@ def wait_for_generated_host(container):
 
 
 def check_image(image):
-    name = f"npm-host-header-smoke-{uuid.uuid4().hex[:10]}"
+    name = f"apm-host-header-smoke-{uuid.uuid4().hex[:10]}"
     backend = None
     checked = 0
     try:
-        docker("run", "-d", "--name", name, "-e", "IP_RANGES_FETCH_ENABLED=false",
-               "--mount", "type=volume,destination=/etc/letsencrypt", image)
+        docker("run", "-d", "--name", name, "-e", "IP_RANGES_FETCH_ENABLED=false", image)
         deadline = time.monotonic() + 120
         while True:
             try:
@@ -155,17 +167,17 @@ def check_image(image):
             if time.monotonic() >= deadline:
                 raise AssertionError("Manager health endpoint did not become ready")
             time.sleep(1)
-        docker("exec", name, "mkdir", "-p", "/data/custom_ssl/npm-999")
+        docker("exec", name, "mkdir", "-p", "/data/custom_ssl/apm-999")
         docker("exec", name, "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-               "-keyout", "/data/custom_ssl/npm-999/privkey.pem",
-               "-out", "/data/custom_ssl/npm-999/fullchain.pem",
+               "-keyout", "/data/custom_ssl/apm-999/privkey.pem",
+               "-out", "/data/custom_ssl/apm-999/fullchain.pem",
                "-days", "1", "-subj", "/CN=host-port.example.test", stderr=subprocess.DEVNULL)
-        backend = subprocess.Popen(["docker", "exec", name, "python3", "-S", "-c", BACKEND],
+        backend = subprocess.Popen(helper(name, "python3", "-S", "-c", BACKEND, helper_name=f"{name}-upstream"),
                                    stdout=subprocess.DEVNULL)
         subprocess.run(["docker", "exec", "-i", "-w", "/app", name,
                         "node", "--input-type=module"], input=RENDER, text=True, check=True)
-        docker("exec", name, "nginx", "-t")
-        docker("exec", name, "nginx", "-s", "reload")
+        docker("exec", name, "angie", "-e", "stderr", "-t")
+        docker("exec", name, "angie", "-e", "stderr", "-s", "reload")
         wait_for_generated_host(name)
         for tls, authorities in [
             (False, ["host-port.example.test", "host-port.example.test:80",
@@ -178,7 +190,7 @@ def check_image(image):
             for authority in authorities:
                 for prefix in ("/", "/custom/"):
                     for method in ("GET", "POST"):
-                        # nginx forwards its normalised (lowercased) $host, as browsers send
+                        # Angie forwards its normalised (lowercased) $host, as browsers send
                         # in Host and Origin anyway
                         forwarded = authority.lower()
                         origin = f"{scheme}://{forwarded}"
@@ -226,7 +238,7 @@ def check_image(image):
                     cache_cases += 1
             assert len({serial for serial, _ in cached.values()}) == 2, cached
         checked += cache_cases
-        print(json.dumps({"image": image, "cases": checked, "nginx": "passed",
+        print(json.dumps({"image": image, "cases": checked, "angie": "passed",
                           "default_and_custom_locations": "passed", "http_and_https": "passed",
                           "origin_and_referer_validation": "passed", "missing_host_fallback": "passed", "cached_asset_cases": cache_cases,
                           "cache_port_isolation_and_hits": "passed", "generated_host_readiness": "passed"}),
@@ -235,6 +247,8 @@ def check_image(image):
         subprocess.run(["docker", "logs", "--tail", "30", name], check=False)
         raise
     finally:
+        subprocess.run(["docker", "rm", "-f", f"{name}-upstream"], stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, check=False)
         subprocess.run(["docker", "rm", "-fv", name], stdout=subprocess.DEVNULL, check=False)
         if backend is not None:
             backend.wait(timeout=10)

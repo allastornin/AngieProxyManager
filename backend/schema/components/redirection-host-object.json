@@ -58,7 +58,7 @@
 			"description": "Domain Name",
 			"type": "string",
 			"pattern": "^(?=[^\\s\\p{Cc};{}\"'#\\\\]+$)[^.*]+(?:\\.[^.*]+)*\\.?[^.]$",
-			"example": "jc21.com"
+			"example": "example.com"
 		},
 		"preserve_path": {
 			"description": "Should the path be preserved",
@@ -93,8 +93,8 @@
 		"meta": {
 			"type": "object",
 			"example": {
-				"nginx_online": true,
-				"nginx_err": null
+				"angie_online": true,
+				"angie_err": null
 			}
 		},
 		"certificate": {

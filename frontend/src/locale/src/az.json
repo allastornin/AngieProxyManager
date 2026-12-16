@@ -143,6 +143,12 @@
 	"action.view-details": {
 		"defaultMessage": "Ətraflı bax"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Fərdi Angie konfiqurasiyası"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Öz riskinizlə fərdi Angie konfiqurasiyanızı bura daxil edin!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Audit jurnalları"
 	},
@@ -191,47 +197,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Şifrə ilə qorunan açar faylları dəstəklənmir."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Giriş məlumatları faylının məzmunu"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Hər domen (və hər wildcard-ın əsas domeni) üçün _acme-challenge subdomenini NS qeydi ilə bu serverə həvalə edin, məsələn:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Bu plagin provayderiniz üçün API tokeni və ya digər giriş məlumatlarını ehtiva edən konfiqurasiya faylı tələb edir"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Bu məlumat verilənlər bazasında və bir faylda açıq mətn kimi saxlanılacaq!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Yayılma saniyələri"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Plaginin standart dəyərini istifadə etmək üçün boş buraxın. DNS yayılmasını gözləmək üçün saniyələrin sayı."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS provayderi"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Provayder seçin..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "Bu serverin UDP 53 portu internetdən əlçatan olmalıdır (Docker-də 53/udp portunu dərc edin)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Bu bölmə Certbot və onun DNS plaginləri haqqında müəyyən bilik tələb edir. Zəhmət olmasa müvafiq plaginlərin sənədləri ilə tanış olun."
+		"defaultMessage": "Angie DNS-01 yoxlamasına öz DNS serveri ilə cavab verir. DNS provayderinin API məlumatları tələb olunmur, lakin əvvəlcə DNS həvalə edilməlidir."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Bu domendə server tapıldı, lakin bu Nginx Proxy Manager kimi görünmür. Zəhmət olmasa domeninizin NPM instansiyanızın işlədiyi IP-yə yönləndirildiyinə əmin olun."
+		"defaultMessage": "Bu domendə server tapıldı, lakin bu Angie Proxy Manager kimi görünmür. Zəhmət olmasa domeninizin APM instansiyanızın işlədiyi IP-yə yönləndirildiyinə əmin olun."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "site24x7.com ilə əlaqə xətası səbəbindən əlçatanlığı yoxlamaq mümkün olmadı."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Bu domendə heç bir server mövcud deyil. Zəhmət olmasa domeninizin mövcud olduğuna, NPM instansiyanızın işlədiyi IP-yə yönləndirildiyinə və lazım gələrsə routerinizdə 80 portunun yönləndirildiyinə əmin olun."
+		"defaultMessage": "Bu domendə heç bir server mövcud deyil. Zəhmət olmasa domeninizin mövcud olduğuna, APM instansiyanızın işlədiyi IP-yə yönləndirildiyinə və lazım gələrsə routerinizdə 80 portunun yönləndirildiyinə əmin olun."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Serveriniz əlçatandır və sertifikat yaratmaq mümkün olmalıdır."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Bu domendə server tapıldı, lakin gözlənilməz status kodu qaytardı: {code}. Bu NPM serveridirmi? Zəhmət olmasa domeninizin NPM instansiyanızın işlədiyi IP-yə yönləndirildiyinə əmin olun."
+		"defaultMessage": "Bu domendə server tapıldı, lakin gözlənilməz status kodu qaytardı: {code}. Bu APM serveridirmi? Zəhmət olmasa domeninizin APM instansiyanızın işlədiyi IP-yə yönləndirildiyinə əmin olun."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Bu domendə server tapıldı, lakin gözlənilməz məlumat qaytardı. Bu NPM serveridirmi? Zəhmət olmasa domeninizin NPM instansiyanızın işlədiyi IP-yə yönləndirildiyinə əmin olun."
+		"defaultMessage": "Bu domendə server tapıldı, lakin gözlənilməz məlumat qaytardı. Bu APM serveridirmi? Zəhmət olmasa domeninizin APM instansiyanızın işlədiyi IP-yə yönləndirildiyinə əmin olun."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Test nəticələri"
@@ -243,13 +234,10 @@
 		"defaultMessage": "Açar növü"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA geniş uyğunluğa malikdir, ECDSA daha sürətli və təhlükəsizdir, lakin köhnə sistemlərdə dəstəklənməyə bilər"
+		"defaultMessage": "Let's Encrypt sertifikatları həmişə ECDSA P-384 açarı ilə verilir və Angie tərəfindən avtomatik yenilənir."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "Let's Encrypt ilə"
@@ -434,9 +422,6 @@
 	"expires.on": {
 		"defaultMessage": "Bitmə tarixi: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Github-da fork et"
-	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Yadda saxlanılmamış dəyişiklikləriniz var. Onları ləğv etmək istədiyinizə əminsiniz?"
 	},
@@ -480,7 +465,7 @@
 		"defaultMessage": "Yüklənir…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "Fərdi Nginx konfiqurasiyası var"
+		"defaultMessage": "Fərdi Angie konfiqurasiyası var"
 	},
 	"location.filter": {
 		"defaultMessage": "Yol və ya təyinata görə süzgəclə"
@@ -547,12 +532,6 @@
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Bu faylın yalnız ən son hissəsi göstərilir."
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Fərdi Nginx konfiqurasiyası"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Öz riskinizlə fərdi Nginx konfiqurasiyanızı bura daxil edin!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Bunu görməyə icazəniz yoxdur."
@@ -747,7 +726,7 @@
 		"defaultMessage": "Təbriklər səhifəsi"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Nginx naməlum Host ilə qarşılaşdıqda nə göstəriləcək"
+		"defaultMessage": "Angie naməlum Host ilə qarşılaşdıqda nə göstəriləcək"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Fərdi HTML"
@@ -796,9 +775,6 @@
 	},
 	"test": {
 		"defaultMessage": "Test"
-	},
-	"update-available": {
-		"defaultMessage": "Yeniləmə mövcuddur: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "İstifadəçi"

@@ -1,0 +1,11 @@
+# DNS server for the dev and CI stacks, used by step-ca (the test ACME server).
+# _acme-challenge names of the test domains go to Angie's built-in DNS server in the
+# APM container, as if they were delegated to it with NS records (DNS-01). Everything
+# else, e.g. websiteN.example.com for HTTP-01, is answered by Docker's DNS.
+_acme-challenge.website1.example.com _acme-challenge.website2.example.com _acme-challenge.website3.example.com _acme-challenge.website4.example.com {
+	forward . {$APM_IP}
+}
+
+. {
+	forward . 127.0.0.11
+}

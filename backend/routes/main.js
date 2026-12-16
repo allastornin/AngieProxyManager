@@ -1,24 +1,21 @@
 import express from "express";
-import { isCI } from "../lib/config.js";
 import errs from "../lib/error.js";
 import logRequest from "../lib/express/log-request.js";
 import pjson from "../package.json" with { type: "json" };
 import { isSetup } from "../setup.js";
 import auditLogRoutes from "./audit-log.js";
-import ciRoutes from "./ci.js";
 import logsRoutes from "./logs.js";
-import accessListsRoutes from "./nginx/access_lists.js";
-import certificatesHostsRoutes from "./nginx/certificates.js";
-import deadHostsRoutes from "./nginx/dead_hosts.js";
-import proxyHostsRoutes from "./nginx/proxy_hosts.js";
-import redirectionHostsRoutes from "./nginx/redirection_hosts.js";
-import streamsRoutes from "./nginx/streams.js";
+import accessListsRoutes from "./angie/access_lists.js";
+import certificatesHostsRoutes from "./angie/certificates.js";
+import deadHostsRoutes from "./angie/dead_hosts.js";
+import proxyHostsRoutes from "./angie/proxy_hosts.js";
+import redirectionHostsRoutes from "./angie/redirection_hosts.js";
+import streamsRoutes from "./angie/streams.js";
 import reportsRoutes from "./reports.js";
 import schemaRoutes from "./schema.js";
 import settingsRoutes from "./settings.js";
 import tokensRoutes from "./tokens.js";
 import usersRoutes from "./users.js";
-import versionRoutes from "./version.js";
 
 const router = express.Router({
 	caseSensitive: true,
@@ -54,18 +51,12 @@ router.use("/audit-log", auditLogRoutes);
 router.use("/logs", logsRoutes);
 router.use("/reports", reportsRoutes);
 router.use("/settings", settingsRoutes);
-router.use("/version", versionRoutes);
-router.use("/nginx/proxy-hosts", proxyHostsRoutes);
-router.use("/nginx/redirection-hosts", redirectionHostsRoutes);
-router.use("/nginx/dead-hosts", deadHostsRoutes);
-router.use("/nginx/streams", streamsRoutes);
-router.use("/nginx/access-lists", accessListsRoutes);
-router.use("/nginx/certificates", certificatesHostsRoutes);
-
-// Only include CI routes if we're in a CI environment
-if (isCI()) {
-	router.use("/ci", ciRoutes);
-}
+router.use("/angie/proxy-hosts", proxyHostsRoutes);
+router.use("/angie/redirection-hosts", redirectionHostsRoutes);
+router.use("/angie/dead-hosts", deadHostsRoutes);
+router.use("/angie/streams", streamsRoutes);
+router.use("/angie/access-lists", accessListsRoutes);
+router.use("/angie/certificates", certificatesHostsRoutes);
 
 /**
  * API 404 for all other routes

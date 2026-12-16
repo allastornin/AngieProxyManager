@@ -74,6 +74,12 @@
 	"action.view-details": {
 		"defaultMessage": "Преглед на детайли"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Персонализирана Angie конфигурация"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Въведете вашата персонализирана Angie конфигурация на собствен риск!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Журнали за одит"
 	},
@@ -122,47 +128,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Ключове, защитени с парола, не се поддържат."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Съдържание на файл с удостоверения"
+	"certificates.dns.delegation": {
+		"defaultMessage": "За всеки домейн (и за базовия домейн на всеки wildcard) делегирайте поддомейна _acme-challenge към този сървър с NS запис, например:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Този плъгин изисква конфигурационен файл с API токен или други идентификационни данни."
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Тези данни ще бъдат съхранени като обикновен текст в базата и във файл!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Секунди за разпространение"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Оставете празно, за да се използва стойността по подразбиране. Брой секунди за изчакване на DNS разпространение."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS доставчик"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Изберете доставчик..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "UDP порт 53 на този сървър трябва да е достъпен от интернет (публикувайте 53/udp в Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Този раздел изисква познания за Certbot и неговите DNS плъгини. Моля, консултирайте се с документацията."
+		"defaultMessage": "Angie отговаря на проверката DNS-01 със собствен DNS сървър. Не са нужни API данни за достъп до DNS доставчик, но първо DNS трябва да бъде делегиран."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Сървър е намерен на този домейн, но не изглежда да е Nginx Proxy Manager. Уверете се, че домейнът сочи към IP адреса, където работи NPM."
+		"defaultMessage": "Сървър е намерен на този домейн, но не изглежда да е Angie Proxy Manager. Уверете се, че домейнът сочи към IP адреса, където работи APM."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Неуспешна проверка поради грешка в комуникацията със site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Няма достъпен сървър на този домейн. Проверете, че домейнът съществува и сочи към IP-та, където се изпълнява NPM, и ако е необходимо, че порт 80 е пренасочен."
+		"defaultMessage": "Няма достъпен сървър на този домейн. Проверете, че домейнът съществува и сочи към IP-та, където се изпълнява APM, и ако е необходимо, че порт 80 е пренасочен."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Вашият сървър е достъпен и създаването на сертификати е възможно."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Намерен е сървър, но върна неочакван код {code}. Това NPM ли е? Уверете се, че домейнът сочи към вашия NPM сървър."
+		"defaultMessage": "Намерен е сървър, но върна неочакван код {code}. Това APM ли е? Уверете се, че домейнът сочи към вашия APM сървър."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Намерен е сървър, но върна неочаквани данни. Това NPM ли е? Уверете се, че домейнът сочи към вашия NPM сървър."
+		"defaultMessage": "Намерен е сървър, но върна неочаквани данни. Това APM ли е? Уверете се, че домейнът сочи към вашия APM сървър."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Резултати от теста"
@@ -174,13 +165,10 @@
 		"defaultMessage": "Тип ключ"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA е широко съвместим, ECDSA е по-бърз и по-сигурен, но може да не се поддържа от по-стари системи"
+		"defaultMessage": "Сертификатите от Let's Encrypt винаги се издават с ECDSA P-384 ключ и се подновяват автоматично от Angie."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "с Let's Encrypt"
@@ -356,9 +344,6 @@
 	"expires.on": {
 		"defaultMessage": "Изтича: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork в GitHub"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Блокиране на често срещани експлойти"
 	},
@@ -400,12 +385,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Вход в акаунта"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Персонализирана Nginx конфигурация"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Въведете вашата персонализирана Nginx конфигурация на собствен риск!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Нямате достъп до тази страница."
@@ -640,9 +619,6 @@
 	},
 	"test": {
 		"defaultMessage": "Тест"
-	},
-	"update-available": {
-		"defaultMessage": "Налична актуализация: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Потребител"

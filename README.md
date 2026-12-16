@@ -1,111 +1,79 @@
 <p align="center">
-	<img src="https://nginxproxymanager.com/github.png">
-	<br><br>
-	<img src="https://img.shields.io/badge/version-2.17.1-green.svg?style=for-the-badge">
-	<a href="https://hub.docker.com/repository/docker/jc21/nginx-proxy-manager">
-		<img src="https://img.shields.io/docker/stars/jc21/nginx-proxy-manager.svg?style=for-the-badge">
-	</a>
-	<a href="https://hub.docker.com/repository/docker/jc21/nginx-proxy-manager">
-		<img src="https://img.shields.io/docker/pulls/jc21/nginx-proxy-manager.svg?style=for-the-badge">
-	</a>
+	<img src="frontend/public/images/logo.svg" width="96" height="96" alt="">
 </p>
 
-This project comes as a pre-built Docker image that enables you to easily forward to your websites
-running at home or otherwise, including free SSL, without having to know too much about Nginx or Letsencrypt.
+<h1 align="center">Angie Proxy Manager</h1>
 
-- [Quick Setup](#quick-setup)
-- [Full Setup](https://nginxproxymanager.com/setup/)
-- [Screenshots](https://nginxproxymanager.com/screenshots/)
+<p align="center">
+	Reverse proxy hosts and free SSL certificates for your services, managed from a simple web interface.
+</p>
 
-## Project Goal
-
-I created this project to fill a personal need to provide users with an easy way to accomplish reverse
-proxying hosts with SSL termination, and it had to be so easy that a monkey could do it. This goal hasn't changed.
-While there might be advanced options, they are optional, and the project should be as simple as possible
-so that the barrier to entry here is low.
-
-<a href="https://www.buymeacoffee.com/jc21" target="_blank"><img src="http://public.jc21.com/github/by-me-a-coffee.png" alt="Buy Me A Coffee" style="height: 51px !important;width: 217px !important;" ></a>
-
+Angie Proxy Manager (APM) puts [Angie](https://angie.software/) behind a web interface: forward
+domains to your services, get Let's Encrypt certificates for them and control who can access
+them, without writing web server configuration by hand.
 
 ## Features
 
-- Beautiful and Secure Admin Interface based on [Tabler](https://tabler.github.io/)
-- Easily create forwarding domains, redirections, streams, and 404 hosts without knowing anything about Nginx
-- Free SSL using Let's Encrypt or provide your own custom SSL certificates
-- Access Lists and basic HTTP Authentication for your hosts
-- Advanced Nginx configuration available for super users
-- User management, permissions, and audit log
+- **Proxy hosts** with HTTPS, HTTP/2, HSTS, WebSocket support, caching and custom locations
+- **Redirection hosts**, **404 hosts** and TCP/UDP **streams** (also with TLS)
+- **Let's Encrypt certificates** obtained and renewed by Angie's built-in ACME module:
+  - always **ECDSA P-384** keys
+  - **HTTP-01**, or **DNS-01** for wildcards, answered by Angie's own DNS server, so no DNS provider
+    API keys are needed
+  - renewal 30 days before expiry by Angie itself, without cron jobs or reloads
+- Custom certificates
+- **Access lists** with IP rules and HTTP basic authentication
+- Multiple users with permissions, two-factor authentication and an audit log
+- Log viewer for Angie, ACME and per-host logs
+- REST API with an OpenAPI schema
+- SQLite, MySQL/MariaDB or PostgreSQL
+- Images for `amd64` and `arm64`
+- Interface in 28 languages
 
-::: warning
-`armv7` is no longer supported in version 2.14+. This is due to Nodejs dropping support for armhf. Please
-use the `2.13.7` image tag if this applies to you.
-:::
-
-## Hosting your home network
-
-I won't go into too much detail here, but here are the basics for someone new to this self-hosted world.
-
-1. Your home router will have a Port Forwarding section somewhere. Log in and find it
-2. Add port forwarding for ports 80 and 443 to the server hosting this project
-3. Configure your domain name details to point to your home, either with a static ip or a service like
-   - DuckDNS
-   - [Amazon Route53](https://github.com/jc21/route53-ddns)
-   - [Cloudflare](https://github.com/jc21/cloudflare-ddns)
-4. Use the Nginx Proxy Manager as your gateway to forward to your other web-based services
-
-## Quick Setup
-
-1. [Install Docker](https://docs.docker.com/install/)
-2. Create a docker-compose.yml file similar to this:
+## Quick start
 
 ```yml
 services:
   app:
-    image: 'docker.io/jc21/nginx-proxy-manager:latest'
+    image: ghcr.io/allastornin/angie-proxy-manager:latest
     restart: unless-stopped
     ports:
-      - '80:80'
-      - '81:81'
-      - '443:443'
+      - "80:80"       # HTTP, also used for the HTTP-01 challenge
+      - "443:443"     # HTTPS
+      - "81:81"       # Admin interface
+      - "53:53/udp"   # Only for DNS-01 (wildcard) certificates
+    environment:
+      TZ: "Europe/Moscow"
     volumes:
       - ./data:/data
-      - ./letsencrypt:/etc/letsencrypt
 ```
-
-This is the bare minimum configuration required. See the [documentation](https://nginxproxymanager.com/setup/) for more.
-
-3. Bring up your stack by running
 
 ```bash
 docker compose up -d
 ```
 
-4. Log in to the Admin UI
+Open `http://<server>:81` and create the first administrator.
 
-When your docker container is running, connect to it on port `81` for the admin interface.
-Sometimes this can take a little bit because of the entropy of keys.
+## Documentation
 
-[http://127.0.0.1:81](http://127.0.0.1:81)
+- [Setup](docs/setup.md): databases, ports, updating
+- [Let's Encrypt certificates](docs/certificates.md): HTTP-01, DNS-01 delegation, troubleshooting
+- [Advanced configuration](docs/advanced-config.md): environment variables, custom Angie snippets
+- [API](docs/api.md)
+- [Development](docs/development.md): dev stack, tests, building and publishing images
+- [FAQ](docs/faq.md)
 
+## Acknowledgements
 
-## Contributing
+APM is a fork of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
+by Jamie Curnow ([jc21](https://github.com/jc21)) and its contributors. Its interface, API and
+most of the backend come from that project. Many thanks to jc21 and everyone who contributed to it.
 
-All are welcome to create pull requests for this project, against the `develop` branch. Official releases are created from the `master` branch.
+APM replaces its web server with Angie, its Certbot based certificate handling with Angie's ACME
+module and has its own branding.
 
-CI is used in this project. All PR's must pass before being considered. After passing,
-docker builds for PR's are available on dockerhub for manual verifications.
+The interface is built with [Tabler](https://tabler.io).
 
-Documentation within the `develop` branch is available for preview at
-[https://develop.nginxproxymanager.com](https://develop.nginxproxymanager.com)
+## License
 
-
-### Contributors
-
-Special thanks to [all of our contributors](https://github.com/NginxProxyManager/nginx-proxy-manager/graphs/contributors).
-
-
-## Getting Support
-
-1. [Found a bug?](https://github.com/NginxProxyManager/nginx-proxy-manager/issues)
-2. [Discussions](https://github.com/NginxProxyManager/nginx-proxy-manager/discussions)
-3. [Reddit](https://reddit.com/r/nginxproxymanager)
+[MIT](LICENSE). Copyright (c) 2017 Jamie Curnow, (c) 2026 Viktor Koksharov.

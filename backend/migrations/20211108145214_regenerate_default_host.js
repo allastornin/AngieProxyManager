@@ -1,4 +1,4 @@
-import internalNginx from "../internal/nginx.js";
+import internalAngie from "../internal/angie.js";
 import { migrate as logger } from "../logger.js";
 
 const migrateName = "stream_domain";
@@ -10,16 +10,16 @@ async function regenerateDefaultHost(knex) {
 		return Promise.resolve();
 	}
 
-	return internalNginx
+	return internalAngie
 		.deleteConfig("default")
 		.then(() => {
-			return internalNginx.generateConfig("default", row);
+			return internalAngie.generateConfig("default", row);
 		})
 		.then(() => {
-			return internalNginx.test();
+			return internalAngie.test();
 		})
 		.then(() => {
-			return internalNginx.reload();
+			return internalAngie.reload();
 		});
 }
 

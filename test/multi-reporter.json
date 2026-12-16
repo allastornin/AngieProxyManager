@@ -2,8 +2,8 @@
 	"reporterEnabled": "spec, mocha-junit-reporter",
 	"mochaJunitReporterReporterOptions": {
 		"jenkinsMode": true,
-		"rootSuiteTitle": "Cypress.npm",
-		"jenkinsClassnamePrefix": "Cypress.npm.",
-		"mochaFile": "results/junit/cypress.npm.[hash].xml"
+		"rootSuiteTitle": "Cypress.apm",
+		"jenkinsClassnamePrefix": "Cypress.apm.",
+		"mochaFile": "results/junit/cypress.apm.[hash].xml"
 	}
 }

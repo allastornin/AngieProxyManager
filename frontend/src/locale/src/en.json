@@ -143,6 +143,12 @@
 	"action.view-details": {
 		"defaultMessage": "View Details"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Custom Angie Configuration"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Enter your custom Angie configuration here at your own risk!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Audit Logs"
 	},
@@ -191,47 +197,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Key files protected with a passphrase are not supported."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Credentials File Content"
+	"certificates.dns.delegation": {
+		"defaultMessage": "For every domain (and the base domain of every wildcard) delegate the _acme-challenge subdomain to this server with an NS record, for example:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "This plugin requires a configuration file containing an API token or other credentials for your provider"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "This data will be stored as plaintext in the database and in a file!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Propagation Seconds"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Leave empty to use the plugins default value. Number of seconds to wait for DNS propagation."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS Provider"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Select a Provider..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "UDP port 53 of this server must be reachable from the internet (publish 53/udp in Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "This section requires some knowledge about Certbot and its DNS plugins. Please consult the respective plugins documentation."
+		"defaultMessage": "Angie answers the DNS-01 challenge with its own DNS server. No DNS provider API credentials are needed, but DNS must be delegated first."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "There is a server found at this domain but it does not seem to be Nginx Proxy Manager. Please make sure your domain points to the IP where your NPM instance is running."
+		"defaultMessage": "There is a server found at this domain but it does not seem to be Angie Proxy Manager. Please make sure your domain points to the IP where your APM instance is running."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Failed to check the reachability due to a communication error with site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "There is no server available at this domain. Please make sure your domain exists and points to the IP where your NPM instance is running and if necessary port 80 is forwarded in your router."
+		"defaultMessage": "There is no server available at this domain. Please make sure your domain exists and points to the IP where your APM instance is running and if necessary port 80 is forwarded in your router."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Your server is reachable and creating certificates should be possible."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "There is a server found at this domain but it returned an unexpected status code {code}. Is it the NPM server? Please make sure your domain points to the IP where your NPM instance is running."
+		"defaultMessage": "There is a server found at this domain but it returned an unexpected status code {code}. Is it the APM server? Please make sure your domain points to the IP where your APM instance is running."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "There is a server found at this domain but it returned an unexpected data. Is it the NPM server? Please make sure your domain points to the IP where your NPM instance is running."
+		"defaultMessage": "There is a server found at this domain but it returned an unexpected data. Is it the APM server? Please make sure your domain points to the IP where your APM instance is running."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Test Results"
@@ -243,13 +234,10 @@
 		"defaultMessage": "Key Type"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA is widely compatible, ECDSA is faster and more secure but may not be supported by older systems"
+		"defaultMessage": "Let's Encrypt certificates are always issued with an ECDSA P-384 key and renewed automatically by Angie."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "with Let's Encrypt"
@@ -434,9 +422,6 @@
 	"expires.on": {
 		"defaultMessage": "Expires: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork me on Github"
-	},
 	"form.unsaved-changes": {
 		"defaultMessage": "You have unsaved changes. Are you sure you want to discard them?"
 	},
@@ -480,7 +465,7 @@
 		"defaultMessage": "Loading…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "Has custom Nginx configuration"
+		"defaultMessage": "Has custom Angie configuration"
 	},
 	"location.filter": {
 		"defaultMessage": "Filter by path or destination"
@@ -547,12 +532,6 @@
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Only the most recent portion of this file is shown."
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Custom Nginx Configuration"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Enter your custom Nginx configuration here at your own risk!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "You do not have access to view this."
@@ -747,7 +726,7 @@
 		"defaultMessage": "Congratulations Page"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "What to show when Nginx is hit with an unknown Host"
+		"defaultMessage": "What to show when Angie is hit with an unknown Host"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Custom HTML"
@@ -796,9 +775,6 @@
 	},
 	"test": {
 		"defaultMessage": "Test"
-	},
-	"update-available": {
-		"defaultMessage": "Update Available: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "User"

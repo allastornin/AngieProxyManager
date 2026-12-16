@@ -89,12 +89,12 @@ const getRenderEngine = () => {
 	});
 
 	/**
-	 * nginxAccessRule expects the object given to have 2 properties:
+	 * angieAccessRule expects the object given to have 2 properties:
 	 *
 	 * directive  string
 	 * address    string
 	 */
-	renderEngine.registerFilter("nginxAccessRule", (v) => {
+	renderEngine.registerFilter("angieAccessRule", (v) => {
 		if (typeof v.directive !== "undefined" && typeof v.address !== "undefined" && v.directive && v.address) {
 			return `${v.directive} ${v.address};`;
 		}

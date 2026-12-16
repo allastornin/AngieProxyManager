@@ -13,7 +13,7 @@ describe('Proxy Hosts endpoints', () => {
 	it('Should be able to create a http host', () => {
 		cy.task('backendApiPost', {
 			token: token,
-			path:  '/api/nginx/proxy-hosts',
+			path:  '/api/angie/proxy-hosts',
 			data:  {
 				domain_names:   ['test.example.com'],
 				forward_scheme: 'http',
@@ -35,13 +35,13 @@ describe('Proxy Hosts endpoints', () => {
 				ssl_forced:              false
 			}
 		}).then((data) => {
-			cy.validateSwaggerSchema('post', 201, '/nginx/proxy-hosts', data);
+			cy.validateSwaggerSchema('post', 201, '/angie/proxy-hosts', data);
 			expect(data).to.have.property('id');
 			expect(data.id).to.be.greaterThan(0);
 			expect(data).to.have.property('enabled');
 			expect(data).to.have.property("enabled", true);
 			expect(data).to.have.property('meta');
-			expect(typeof data.meta.nginx_online).to.be.equal('undefined');
+			expect(typeof data.meta.angie_online).to.be.equal('undefined');
 		});
 	});
 

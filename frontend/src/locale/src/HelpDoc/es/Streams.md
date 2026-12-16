@@ -1,6 +1,5 @@
 ## ¿Qué es un Stream?
 
-Una característica relativamente nueva para Nginx, un Stream servirá para reenviar tráfico TCP/UDP
-directamente a otra computadora en la red.
+Un Stream reenvía el tráfico TCP/UDP directamente a otra computadora de la red.
 
 Si estás ejecutando servidores de juegos, FTP o servidores SSH esto puede ser muy útil.

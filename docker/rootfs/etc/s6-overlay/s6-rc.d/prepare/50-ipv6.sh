@@ -2,7 +2,7 @@
 # shellcheck shell=bash
 
 # This command reads the `DISABLE_IPV6` env var and will either enable
-# or disable ipv6 in all nginx configs based on this setting.
+# or disable ipv6 in all Angie configs based on this setting.
 
 set -e
 
@@ -37,9 +37,9 @@ process_folder () {
 		fi
 	done
 
-	# ensure the files are still owned by the npm user
+	# ensure the files are still owned by the apm user
 	chown -R "$PUID:$PGID" "$1"
 }
 
-process_folder /etc/nginx/conf.d
-process_folder /data/nginx
+process_folder /etc/angie/conf.d
+process_folder /data/angie

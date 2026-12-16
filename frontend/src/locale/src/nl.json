@@ -143,6 +143,12 @@
 	"action.view-details": {
 		"defaultMessage": "Details weergeven"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Aangepaste Angie-configuratie"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Voer hier je aangepaste Angie-configuratie in op eigen risico!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Logboeken"
 	},
@@ -191,47 +197,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Sleutels met een wachtwoordzin zijn niet ondersteund."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Inloggegevens bestandsinhoud"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Delegeer voor elk domein (en het basisdomein van elke wildcard) het subdomein _acme-challenge met een NS-record naar deze server, bijvoorbeeld:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Deze plugin vereist een configuratiebestand met een API-token of andere gegevens van je aanbieder."
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Deze gegevens worden opgeslagen als plaintext in de database en in een bestand!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Verwerkingstijd (seconden)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Laat leeg om de standaardwaarde van de plugin te gebruiken. Aantal seconden om te wachten op DNS-propagatie."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS-aanbieder"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Kies een aanbieder..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "UDP-poort 53 van deze server moet bereikbaar zijn vanaf internet (publiceer 53/udp in Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Deze sectie vereist wat informatie over Certbot en zijn DNS plugins. Gebruik de documentatie van de bijbehorende plugins."
+		"defaultMessage": "Angie beantwoordt de DNS-01-challenge met zijn eigen DNS-server. API-gegevens van een DNS-provider zijn niet nodig, maar DNS moet eerst worden gedelegeerd."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Er is een server gevonden op deze domeinnaam, maar dat lijkt niet Nginx Proxy Manager te zijn. Zorg ervoor dat je domein verwijst naar het IP waar je NPM-instantie draait."
+		"defaultMessage": "Er is een server gevonden op deze domeinnaam, maar dat lijkt niet Angie Proxy Manager te zijn. Zorg ervoor dat je domein verwijst naar het IP waar je APM-instantie draait."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Bereikbaarheid kan niet worden bepaald door een communicatiefout met site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Er is geen server beschikbaar op dit domein. Zorg ervoor dat je domein bestaat en verwijst naar het IP waar je NPM-instantie draait en eventueel port 80 wordt doorgestuurd in je router."
+		"defaultMessage": "Er is geen server beschikbaar op dit domein. Zorg ervoor dat je domein bestaat en verwijst naar het IP waar je APM-instantie draait en eventueel port 80 wordt doorgestuurd in je router."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Je server is bereikbaar en certificaten kunnen worden aangemaakt."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Er is een server gevonden op deze domeinnaam, maar heeft een onverwachte statuscode ({code}) teruggegeven. Is dat de NPM-server? Zorg ervoor dat je domein verwijst naar het IP waar jouw NPM-instantie draait."
+		"defaultMessage": "Er is een server gevonden op deze domeinnaam, maar heeft een onverwachte statuscode ({code}) teruggegeven. Is dat de APM-server? Zorg ervoor dat je domein verwijst naar het IP waar jouw APM-instantie draait."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Er is een server gevonden op deze domeinnaam, maar heeft een onverwachte gegevens teruggegeven. Is dat de NPM-server? Zorg ervoor dat je domein verwijst naar het IP waar jouw NPM-instantie draait."
+		"defaultMessage": "Er is een server gevonden op deze domeinnaam, maar heeft een onverwachte gegevens teruggegeven. Is dat de APM-server? Zorg ervoor dat je domein verwijst naar het IP waar jouw APM-instantie draait."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Testresultaten"
@@ -243,13 +234,10 @@
 		"defaultMessage": "Sleuteltype"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA is algemeen toepasbaar, ECDSA is sneller en veiliger maar wordt mogelijk niet ondersteund door oudere systemen"
+		"defaultMessage": "Let's Encrypt-certificaten worden altijd uitgegeven met een ECDSA P-384-sleutel en automatisch door Angie verlengd."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "met Let's Encrypt"
@@ -434,9 +422,6 @@
 	"expires.on": {
 		"defaultMessage": "Verloopt: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Maak een Fork op Github"
-	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Je hebt niet-opgeslagen wijzigingen. Weet je zeker dat je ze wilt weggooien?"
 	},
@@ -480,7 +465,7 @@
 		"defaultMessage": "Laden…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "Heeft aangepaste Nginx-configuratie"
+		"defaultMessage": "Heeft aangepaste Angie-configuratie"
 	},
 	"location.filter": {
 		"defaultMessage": "Filteren op pad of bestemming"
@@ -547,12 +532,6 @@
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Alleen het meest recente deel van dit bestand wordt getoond."
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Aangepaste Nginx-configuratie"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Voer hier je aangepaste Nginx-configuratie in op eigen risico!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Je hebt geen toegang om dit te bekijken."
@@ -747,7 +726,7 @@
 		"defaultMessage": "Felicitatiepagina"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Wat als Nginx een onbekende Host ontvangt?"
+		"defaultMessage": "Wat als Angie een onbekende Host ontvangt?"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Aangepaste HTML"
@@ -796,9 +775,6 @@
 	},
 	"test": {
 		"defaultMessage": "Testen"
-	},
-	"update-available": {
-		"defaultMessage": "Update beschikbaar: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Gebruiker"
@@ -852,4 +828,3 @@
 		"defaultMessage": "Gebruikers"
 	}
 }
-

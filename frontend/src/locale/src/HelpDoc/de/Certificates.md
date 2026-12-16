@@ -1,25 +1,27 @@
 ## Hilfe zu Zertifikaten
 
+Let's Encrypt-Zertifikate werden vom integrierten ACME-Modul von Angie angefordert und
+erneuert. Sie verwenden immer einen ECDSA P-384-Schlüssel und werden etwa 30 Tage vor
+Ablauf automatisch erneuert.
+
 ### HTTP-Zertifikat
 
 Ein HTTP-validiertes Zertifikat bedeutet, dass Let's Encrypt-Server
-versuchen, Ihre Domains über HTTP (nicht HTTPS!) zu erreichen, und wenn dies erfolgreich ist,
-stellen sie Ihr Zertifikat aus.
+versuchen, Ihre Domains über HTTP (nicht HTTPS!) auf Port 80 zu erreichen, und wenn dies erfolgreich ist,
+stellen sie Ihr Zertifikat aus. Angie beantwortet diese Anfragen selbst.
 
-Für diese Methode müssen Sie einen _Proxy-Host_ für Ihre Domain(s) erstellen, der
-über HTTP zugänglich ist und auf diese Nginx-Installation verweist. Nachdem ein Zertifikat
-ausgestellt wurde, können Sie den _Proxy-Host_ so ändern, dass dieses Zertifikat auch für HTTPS-Verbindungen
-verwendet wird. Der _Proxy-Host_ muss jedoch weiterhin für den HTTP-Zugriff konfiguriert sein,
- damit das Zertifikat erneuert werden kann.
+Für diese Methode müssen Ihre Domain(s) auf diesen Server zeigen und Port 80 muss aus dem
+Internet erreichbar sein. Sie müssen nicht zuerst einen _Proxy-Host_ erstellen, und Hosts mit
+erzwungenem HTTPS funktionieren weiterhin.
 
 Dieser Prozess unterstützt keine Wildcard-Domains.
 
 ### DNS-Zertifikat
 
-Für ein DNS-validiertes Zertifikat müssen Sie ein DNS-Provider-Plugin verwenden. Dieser DNS-
-Provider wird verwendet, um temporäre Einträge auf Ihrer Domain zu erstellen. Anschließend fragt Let's
-Encrypt diese Einträge ab, um sicherzustellen, dass Sie der Eigentümer sind. Bei Erfolg wird
-Ihr Zertifikat ausgestellt.
+Ein DNS-validiertes Zertifikat wird vom integrierten DNS-Server von Angie bestätigt, daher
+werden weder ein Konto noch API-Schlüssel bei einem DNS-Provider benötigt. Delegieren Sie die
+Subdomain `_acme-challenge` jeder Domain per NS-Eintrag an diesen Server und stellen Sie sicher,
+dass UDP-Port 53 dieses Servers aus dem Internet erreichbar ist.
 
 Sie müssen vor der Beantragung dieser Art von Zertifikat keinen _Proxy-Host_ erstellen.
 Sie müssen Ihren _Proxy-Host_ auch nicht für den HTTP-Zugriff konfigurieren.

@@ -131,6 +131,12 @@
 	"action.view-details": {
 		"defaultMessage": "Просмотреть сведения"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Своя Angie-конфигурация"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Введите здесь свою Angie-конфигурацию, будьте осторожны!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Журнал аудита"
 	},
@@ -179,47 +185,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Файлы ключей, защищённые паролем, не поддерживаются."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Содержимое файла учётных данных"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Для каждого домена (и базового домена каждого wildcard) делегируйте поддомен _acme-challenge на этот сервер NS-записью, например:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Этот плагин требует файл конфигурации, содержащий API-токен или другие учётные данные вашего провайдера"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Эти данные будут храниться в незашифрованном виде в базе данных и файле!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Ожидание распространения (сек.)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Оставьте пустым для значения по умолчанию плагина. Секунды ожидания распространения DNS."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS-провайдер"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Выберите провайдера..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "UDP-порт 53 этого сервера должен быть доступен из интернета (опубликуйте 53/udp в Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Этот раздел требует знаний о Certbot и его DNS-плагинах. Пожалуйста, обратитесь к документации соответствующих плагинов."
+		"defaultMessage": "Angie проходит проверку DNS-01 с помощью собственного DNS-сервера. Ключи API DNS-провайдера не нужны, но DNS нужно заранее делегировать."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "На этом домене найден сервер, но, похоже, это не Nginx Proxy Manager. Убедитесь, что ваш домен указывает на IP-адрес, где запущен ваш экземпляр NPM."
+		"defaultMessage": "На этом домене найден сервер, но, похоже, это не Angie Proxy Manager. Убедитесь, что ваш домен указывает на IP-адрес, где запущен ваш экземпляр APM."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Не удалось проверить доступность из‑за ошибки связи с site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "На этом домене недоступен сервер. Убедитесь, что домен существует и указывает на IP-адрес, где запущен ваш экземпляр NPM, и при необходимости порт 80 проброшен на вашем роутере."
+		"defaultMessage": "На этом домене недоступен сервер. Убедитесь, что домен существует и указывает на IP-адрес, где запущен ваш экземпляр APM, и при необходимости порт 80 проброшен на вашем роутере."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Сервер доступен, выпуск сертификатов возможен."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "На этом домене найден сервер, но он вернул неожиданный статус‑код {code}. Это сервер NPM? Убедитесь, что ваш домен указывает на IP-адрес, где запущен ваш экземпляр NPM."
+		"defaultMessage": "На этом домене найден сервер, но он вернул неожиданный статус‑код {code}. Это сервер APM? Убедитесь, что ваш домен указывает на IP-адрес, где запущен ваш экземпляр APM."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "На этом домене найден сервер, но он вернул неожиданные данные. Это сервер NPM? Убедитесь, что ваш домен указывает на IP-адрес, где запущен ваш экземпляр NPM."
+		"defaultMessage": "На этом домене найден сервер, но он вернул неожиданные данные. Это сервер APM? Убедитесь, что ваш домен указывает на IP-адрес, где запущен ваш экземпляр APM."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Результаты проверки"
@@ -231,13 +222,10 @@
 		"defaultMessage": "Тип ключа"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA широко совместим, ECDSA быстрее и безопаснее, но может не поддерживаться старыми системами"
+		"defaultMessage": "Сертификаты Let's Encrypt всегда выпускаются с ключом ECDSA P-384 и автоматически продлеваются Angie."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "через Let's Encrypt"
@@ -419,9 +407,6 @@
 	"expires.on": {
 		"defaultMessage": "Истекает: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Сделать форк на GitHub"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Блокировать известные эксплойты"
 	},
@@ -478,12 +463,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Авторизация"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Своя Nginx-конфигурация"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Введите здесь свою Nginx-конфигурацию, будьте осторожны!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "У вас нет доступа для просмотра."
@@ -669,7 +648,7 @@
 		"defaultMessage": "Страница поздравления"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Что показывать, когда Nginx получает неизвестный хост"
+		"defaultMessage": "Что показывать, когда Angie получает неизвестный хост"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Свой HTML"
@@ -718,9 +697,6 @@
 	},
 	"test": {
 		"defaultMessage": "Проверить"
-	},
-	"update-available": {
-		"defaultMessage": "Доступно обновление: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Пользователь"

@@ -1,0 +1,9 @@
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 1.35rem;
+	font-weight: 600;
+	color: var(--tblr-body-color);
+	white-space: nowrap;
+}

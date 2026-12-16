@@ -1,6 +1,5 @@
 ## Wat is een Stream?
 
-Streams zijn een nieuwe toevoeging aan Nginx, die toelaat om TCP/UDP
-verkeer naar een ander computer op het netwerk te sturen.
+Een Stream stuurt TCP/UDP-verkeer rechtstreeks door naar een andere computer op het netwerk.
 
 Als je game servers, FTP of SSH servers draait kan dit handig zijn.

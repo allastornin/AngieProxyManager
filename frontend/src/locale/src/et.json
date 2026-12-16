@@ -143,6 +143,12 @@
 	"action.view-details": {
 		"defaultMessage": "Vaata üksikasju"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Kohandatud Angie seadistus"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Sisesta siia oma Angie seadistus omal vastutusel!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Auditilogid"
 	},
@@ -191,47 +197,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Parooliga kaitstud võtmefaile ei toetata."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Tunnuste faili sisu"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Delegeeri iga domeeni (ja iga metamärgiga domeeni baasdomeeni) alamdomeen _acme-challenge NS-kirjega sellele serverile, näiteks:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "See plugin tahab seadistusfaili, kus on teenusepakkuja API token või muud tunnused"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Need andmed jäävad andmebaasi ja faili avatekstina!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "DNS-i leviku ooteaeg"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Jäta tühjaks, kui tahad plugina vaikeväärtust. Mitu sekundit DNS-i levikut oodata."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS-teenuse pakkuja"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Vali pakkuja..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "Selle serveri UDP-port 53 peab olema internetist kättesaadav (avalda Dockeris 53/udp)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "See osa eeldab Certboti ja selle DNS-pluginate tundmist. Vaata vastava plugina juhendit."
+		"defaultMessage": "Angie läbib DNS-01 kontrolli oma DNS-serveriga. DNS-teenusepakkuja API võtmeid pole vaja, kuid DNS tuleb eelnevalt delegeerida."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Sellel domeenil on küll server, aga see ei tundu olevat Nginx Proxy Manager. Vaata, et domeen osutaks IP-le, kus NPM tegelikult töötab."
+		"defaultMessage": "Sellel domeenil on küll server, aga see ei tundu olevat Angie Proxy Manager. Vaata, et domeen osutaks IP-le, kus APM tegelikult töötab."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Kättesaadavust ei saanud kontrollida, sest side site24x7.com-iga katkes."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Sellel domeenil ei ole serverit. Vaata, et domeen olemas oleks, osutaks NPM-i IP-le ja vajadusel oleks ruuteris avatud port 80."
+		"defaultMessage": "Sellel domeenil ei ole serverit. Vaata, et domeen olemas oleks, osutaks APM-i IP-le ja vajadusel oleks ruuteris avatud port 80."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Server on kättesaadav, sertifikaadi saab ära teha."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Sellel domeenil on server, aga vastus tuli ootamatu koodiga {code}. Kas see on NPM? Vaata, et domeen osutaks IP-le, kus NPM töötab."
+		"defaultMessage": "Sellel domeenil on server, aga vastus tuli ootamatu koodiga {code}. Kas see on APM? Vaata, et domeen osutaks IP-le, kus APM töötab."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Sellel domeenil on server, aga vastuse sisu ei klapi. Kas see on NPM? Vaata, et domeen osutaks IP-le, kus NPM töötab."
+		"defaultMessage": "Sellel domeenil on server, aga vastuse sisu ei klapi. Kas see on APM? Vaata, et domeen osutaks IP-le, kus APM töötab."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Testi tulemused"
@@ -243,13 +234,10 @@
 		"defaultMessage": "Võtme tüüp"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA klapib peaaegu kõikjale, ECDSA on kiirem ja turvalisem, aga vanemad süsteemid ei pruugi seda tunda"
+		"defaultMessage": "Let's Encrypti sertifikaadid väljastatakse alati ECDSA P-384 võtmega ja Angie uuendab neid automaatselt."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "Let's Encryptiga"
@@ -434,9 +422,6 @@
 	"expires.on": {
 		"defaultMessage": "Aegub: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Tee GitHubis fork"
-	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Sul on salvestamata muudatusi. Kas oled kindel, et soovid need tühistada?"
 	},
@@ -480,7 +465,7 @@
 		"defaultMessage": "Laadimine…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "Kohandatud Nginx seadistus olemas"
+		"defaultMessage": "Kohandatud Angie seadistus olemas"
 	},
 	"location.filter": {
 		"defaultMessage": "Filtreeri tee või sihtkoha järgi"
@@ -547,12 +532,6 @@
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Kuvatakse ainult faili kõige uuem osa."
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Kohandatud Nginx seadistus"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Sisesta siia oma Nginx seadistus omal vastutusel!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Selle vaatamiseks sul õigust pole."
@@ -796,9 +775,6 @@
 	},
 	"test": {
 		"defaultMessage": "Testi"
-	},
-	"update-available": {
-		"defaultMessage": "Uuendus saadaval: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Kasutaja"

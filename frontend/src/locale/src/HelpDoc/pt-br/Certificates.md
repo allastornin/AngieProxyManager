@@ -1,25 +1,27 @@
 ## Ajuda sobre Certificados
 
+Os certificados Let's Encrypt são solicitados e renovados pelo módulo ACME integrado do Angie.
+Eles sempre usam uma chave ECDSA P-384 e são renovados automaticamente cerca de 30 dias antes
+de expirarem.
+
 ### Certificado HTTP
 
 Um certificado validado por HTTP significa que os servidores do Let's Encrypt
-tentarão acessar seus domínios via HTTP (não HTTPS!) e, se conseguirem,
-emitirão o seu certificado.
+tentarão acessar seus domínios via HTTP (não HTTPS!) na porta 80 e, se conseguirem,
+emitirão o seu certificado. O próprio Angie responde a essas requisições.
 
-Para este método, é preciso ter um _Proxy Host_ criado para o(s) seu(s) domínio(s),
-acessível via HTTP e apontando para esta instalação do Nginx. Depois que o certificado
-for emitido, você pode alterar o _Proxy Host_ para também usar esse certificado em conexões
-HTTPS. No entanto, o _Proxy Host_ ainda precisará estar configurado para acesso via HTTP
-para que o certificado seja renovado.
+Para este método, o(s) seu(s) domínio(s) precisa(m) apontar para este servidor e a porta 80
+precisa estar acessível pela internet. Não é necessário criar um _Proxy Host_ antes, e os hosts
+que forçam HTTPS continuam funcionando.
 
 Este processo _não_ suporta domínios curinga (wildcard).
 
 ### Certificado DNS
 
-Um certificado validado por DNS exige o uso de um plugin de Provedor de DNS. Esse
-Provedor de DNS será usado para criar registros temporários no seu domínio e, em seguida,
-o Let's Encrypt consultará esses registros para confirmar que você é o proprietário e,
-se der certo, emitirá o seu certificado.
+Um certificado validado por DNS é confirmado pelo servidor DNS integrado do Angie, então não é
+preciso ter conta nem chaves de API de um provedor de DNS. Delegue o subdomínio `_acme-challenge`
+de cada domínio para este servidor com um registro NS e verifique se a porta UDP 53 deste servidor
+está acessível pela internet.
 
 Não é necessário ter um _Proxy Host_ criado antes de solicitar este tipo de
 certificado. Também não é necessário que o seu _Proxy Host_ esteja configurado para acesso via HTTP.

@@ -131,6 +131,12 @@
 	"action.view-details": {
 		"defaultMessage": "Zobrazit podrobnosti"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Vlastní Angie konfigurace"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Zadejte vlastní Angie konfiguraci na vlastní riziko!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Záznamy auditu"
 	},
@@ -179,47 +185,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Soubory klíčů chráněné heslem nejsou podporovány."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Obsah souboru s přihlašovacími údaji"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Pro každou doménu (a základní doménu každé wildcard domény) delegujte subdoménu _acme-challenge na tento server pomocí záznamu NS, například:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Tento doplněk vyžaduje konfigurační soubor obsahující API token nebo jiné přihlašovací údaje vašeho poskytovatele"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Tyto údaje budou uloženy v databázi a v souboru jako obyčejný text!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Propagace v sekundách"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Nechte prázdné pro výchozí hodnotu doplňku. Počet sekund, po které se čeká na propagaci DNS."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS poskytovatel"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Vyberte poskytovatele..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "UDP port 53 tohoto serveru musí být dostupný z internetu (v Dockeru publikujte 53/udp)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Tato sekce vyžaduje znalost Certbotu a jeho DNS doplňků. Prosím, podívejte se do dokumentace příslušného doplňku."
+		"defaultMessage": "Angie odpovídá na ověření DNS-01 vlastním DNS serverem. Přístupové údaje k API poskytovatele DNS nejsou potřeba, DNS je ale nutné nejprve delegovat."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Na této doméně byl nalezen server, ale nezdá se, že jde o Nginx Proxy Manager. Ujistěte se, že vaše doména směřuje na IP, kde běží vaše instance NPM."
+		"defaultMessage": "Na této doméně byl nalezen server, ale nezdá se, že jde o Angie Proxy Manager. Ujistěte se, že vaše doména směřuje na IP, kde běží vaše instance APM."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Nepodařilo se ověřit dostupnost kvůli chybě komunikace se službou site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Na této doméně není dostupný žádný server. Ujistěte se, že doména existuje a směřuje na IP adresu s NPM a pokud je to potřeba, port 80 je přesměrován ve vašem routeru."
+		"defaultMessage": "Na této doméně není dostupný žádný server. Ujistěte se, že doména existuje a směřuje na IP adresu s APM a pokud je to potřeba, port 80 je přesměrován ve vašem routeru."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Váš server je dostupný a vytvoření certifikátu by mělo být možné."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Na této doméně byl nalezen server, ale vrátil neočekávaný stavový kód {code}. Je to NPM server? Ujistěte se prosím, že doména směřuje na IP, kde běží vaše instance NPM."
+		"defaultMessage": "Na této doméně byl nalezen server, ale vrátil neočekávaný stavový kód {code}. Je to APM server? Ujistěte se prosím, že doména směřuje na IP, kde běží vaše instance APM."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Na této doméně byl nalezen server, ale vrátil neočekávaná data. Je to NPM server? Ujistěte se, že doména směřuje na IP, kde běží vaše instance NPM."
+		"defaultMessage": "Na této doméně byl nalezen server, ale vrátil neočekávaná data. Je to APM server? Ujistěte se, že doména směřuje na IP, kde běží vaše instance APM."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Výsledky testu"
@@ -231,13 +222,10 @@
 		"defaultMessage": "Typ klíče"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA je široce kompatibilní, ECDSA je rychlejší a bezpečnější, ale nemusí být podporován staršími systémy"
+		"defaultMessage": "Certifikáty Let's Encrypt se vždy vydávají s klíčem ECDSA P-384 a Angie je automaticky obnovuje."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "pomocí Let's Encrypt"
@@ -413,9 +401,6 @@
 	"expires.on": {
 		"defaultMessage": "Platnost do: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Forkněte mě na GitHubu"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blokovat běžné exploity"
 	},
@@ -472,12 +457,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Přihlaste se ke svému účtu"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Vlastní Nginx konfigurace"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Zadejte vlastní Nginx konfiguraci na vlastní riziko!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Nemáte oprávnění k zobrazení tohoto obsahu."
@@ -663,7 +642,7 @@
 		"defaultMessage": "Gratulační stránka"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Co zobrazit, když Nginx zachytí neznámého hostitele"
+		"defaultMessage": "Co zobrazit, když Angie zachytí neznámého hostitele"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Vlastní HTML"
@@ -712,9 +691,6 @@
 	},
 	"test": {
 		"defaultMessage": "Test"
-	},
-	"update-available": {
-		"defaultMessage": "Dostupná aktualizace: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "uživatele"

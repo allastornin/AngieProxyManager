@@ -14,6 +14,7 @@ import { useRef, useState } from "react";
 import type { ProxyLocation } from "src/api/backend";
 import { intl, T } from "src/locale";
 import { AccessField } from "./AccessField";
+import { CONFIG_SYNTAX } from "./AngieConfigField";
 import styles from "./LocationsFields.module.css";
 
 // Below this many locations the list is short enough to scan by eye, and the
@@ -322,8 +323,8 @@ export function LocationsFields({ initialValues, name = "locations", allowAdvanc
 									{allowAdvanced && advVisible.includes(row.id) && (
 										<div className="">
 											<CodeEditor
-												language="nginx"
-												placeholder={intl.formatMessage({ id: "nginx-config.placeholder" })}
+												language={CONFIG_SYNTAX}
+												placeholder={intl.formatMessage({ id: "angie-config.placeholder" })}
 												padding={15}
 												data-color-mode="dark"
 												minHeight={170}

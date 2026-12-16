@@ -14,16 +14,12 @@ PGID=${PGID:-0}
 
 # If changing the username and group name below,
 # ensure all references to this user is also changed.
-# See docker/rootfs/etc/logrotate.d/nginx-proxy-manager
-# and docker/rootfs/etc/nginx/nginx.conf
-NPMUSER=npm
-NPMGROUP=npm
-NPMHOME=/tmp/npmuserhome
-export NPMUSER NPMGROUP NPMHOME
-
-# Query the certbot version just once and use it elsewhere
-CERTBOT_VERSION="$(certbot --version | grep -Eo '[0-9](\.[0-9]+)+')"
-export CERTBOT_VERSION
+# See docker/rootfs/etc/logrotate.d/angie-proxy-manager
+# and docker/rootfs/etc/angie/angie.conf
+APMUSER=apm
+APMGROUP=apm
+APMHOME=/tmp/apmuserhome
+export APMUSER APMGROUP APMHOME
 
 if [[ "$PUID" -ne '0' ]] && [ "$PGID" = '0' ]; then
 	# set group id to same as user id,

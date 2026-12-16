@@ -1,8 +1,6 @@
-import { installPlugins } from "./lib/certbot.js";
 import utils from "./lib/utils.js";
 import { setup as logger } from "./logger.js";
 import authModel from "./models/auth.js";
-import certificateModel from "./models/certificate.js";
 import settingModel from "./models/setting.js";
 import userModel from "./models/user.js";
 import userPermissionModel from "./models/user_permission.js";
@@ -80,50 +78,11 @@ const setupDefaultSettings = async () => {
 		await settingModel.query().insert({
 			id: "default-site",
 			name: "Default Site",
-			description: "What to show when Nginx is hit with an unknown Host",
+			description: "What to show when Angie is hit with an unknown Host",
 			value: "congratulations",
 			meta: {},
 		});
 		logger.info("Default settings added");
-	}
-};
-
-/**
- * Installs all Certbot plugins which are required for an installed certificate
- *
- * @returns {Promise}
- */
-const setupCertbotPlugins = async () => {
-	const certificates = await certificateModel.query().where("is_deleted", 0).andWhere("provider", "letsencrypt");
-
-	if (certificates?.length) {
-		const plugins = [];
-
-		certificates.map((certificate) => {
-			if (certificate.meta && certificate.meta.dns_challenge === true) {
-				if (plugins.indexOf(certificate.meta.dns_provider) === -1) {
-					plugins.push(certificate.meta.dns_provider);
-				}
-
-				// Deliberately does NOT write the DNS credentials file here any more.
-				//
-				// It used to, so that a later `certbot renew` would find the path recorded in its
-				// renewal config. The effect was that every backend restart rewrote a plaintext
-				// DNS provider API token for every DNS-01 certificate, and left it there.
-				//
-				// internalCertificate now writes that file immediately before it runs certbot and
-				// removes it again afterwards, so there is exactly one writer and the credential
-				// is on disk only for the length of a certbot run. Recreating the files at boot
-				// would put every one of them straight back.
-			}
-			return true;
-		});
-
-		await installPlugins(plugins);
-
-		if (plugins.length) {
-			logger.info(`Added Certbot plugins ${plugins.join(", ")}`);
-		}
 	}
 };
 
@@ -136,7 +95,7 @@ const setupLogrotation = () => {
 
 	const runLogrotate = async () => {
 		try {
-			await utils.exec("logrotate /etc/logrotate.d/nginx-proxy-manager");
+			await utils.exec("logrotate /etc/logrotate.d/angie-proxy-manager");
 			logger.info("Logrotate completed.");
 		} catch (e) {
 			logger.warn(e);
@@ -149,4 +108,4 @@ const setupLogrotation = () => {
 	return runLogrotate();
 };
 
-export default () => setupDefaultUser().then(setupDefaultSettings).then(setupCertbotPlugins).then(setupLogrotation);
+export default () => setupDefaultUser().then(setupDefaultSettings).then(setupLogrotation);

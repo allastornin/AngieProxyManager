@@ -2,7 +2,7 @@ import fs from "node:fs";
 import batchflow from "batchflow";
 import _ from "lodash";
 import errs from "../lib/error.js";
-import { isValid, unsafeValueError } from "../lib/nginx-values.js";
+import { isValid, unsafeValueError } from "../lib/angie-values.js";
 import { isMysql, isPostgres } from "../lib/config.js";
 import utils from "../lib/utils.js";
 import db from "../db.js";
@@ -12,7 +12,7 @@ import accessListAuthModel from "../models/access_list_auth.js";
 import accessListClientModel from "../models/access_list_client.js";
 import proxyHostModel from "../models/proxy_host.js";
 import internalAuditLog from "./audit-log.js";
-import internalNginx from "./nginx.js";
+import internalAngie from "./angie.js";
 
 const omissions = () => {
 	return ["is_deleted"];
@@ -107,7 +107,7 @@ const internalAccessList = {
 		await internalAccessList.build(freshRow);
 
 		if (Number.parseInt(freshRow.proxy_host_count, 10)) {
-			await internalNginx.bulkGenerateConfigs("proxy_host", freshRow.proxy_hosts);
+			await internalAngie.bulkGenerateConfigs("proxy_host", freshRow.proxy_hosts);
 		}
 
 		// Add to audit log
@@ -218,7 +218,7 @@ const internalAccessList = {
 
 		await internalAccessList.build(freshRow);
 		if (Number.parseInt(freshRow.proxy_host_count, 10)) {
-			await internalNginx.bulkGenerateConfigs("proxy_host", freshRow.proxy_hosts);
+			await internalAngie.bulkGenerateConfigs("proxy_host", freshRow.proxy_hosts);
 		}
 
 		// Also regenerate configs for proxy hosts that reference this access list in their locations
@@ -237,11 +237,11 @@ const internalAccessList = {
 					.whereIn("id", locationHostIds)
 					.allowGraph(proxyHostModel.defaultAllowGraph)
 					.withGraphFetched("[owner, certificate, access_list.[clients,items]]");
-				await internalNginx.bulkGenerateConfigs("proxy_host", locationHosts);
+				await internalAngie.bulkGenerateConfigs("proxy_host", locationHosts);
 			}
 		}
 
-		await internalNginx.reload();
+		await internalAngie.reload();
 		return internalAccessList.maskItems(freshRow);
 	},
 
@@ -343,7 +343,7 @@ const internalAccessList = {
 			}
 		}
 
-		// 3. reconfigure those hosts from fresh rows, then reload nginx
+		// 3. reconfigure those hosts from fresh rows, then reload angie
 		if (affectedHostIds.size) {
 			const affectedHosts = await proxyHostModel
 				.query()
@@ -351,10 +351,10 @@ const internalAccessList = {
 				.whereIn("id", [...affectedHostIds])
 				.allowGraph(proxyHostModel.defaultAllowGraph)
 				.withGraphFetched("[owner, certificate, access_list.[clients,items]]");
-			await internalNginx.bulkGenerateConfigs("proxy_host", affectedHosts);
+			await internalAngie.bulkGenerateConfigs("proxy_host", affectedHosts);
 		}
 
-		await internalNginx.reload();
+		await internalAngie.reload();
 
 		// delete the htpasswd file
 		try {

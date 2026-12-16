@@ -50,32 +50,21 @@
 			"properties": {
 				"certificate": {
 					"type": "string",
-					"minLength": 1
+					"minLength": 1,
+					"description": "Custom certificates only: PEM certificate (chain)"
 				},
 				"certificate_key": {
 					"type": "string",
-					"minLength": 1
+					"minLength": 1,
+					"description": "Custom certificates only: PEM private key"
 				},
 				"dns_challenge": {
-					"type": "boolean"
-				},
-				"dns_provider_credentials": {
-					"type": "string"
-				},
-				"dns_provider": {
-					"type": "string"
+					"type": "boolean",
+					"description": "Let's Encrypt only. Use the DNS-01 challenge, answered by Angie's built-in DNS server; the _acme-challenge subdomain of every domain must be delegated to this server. Required for wildcard domains. When false, the HTTP-01 challenge on port 80 is used."
 				},
 				"letsencrypt_certificate": {
-					"type": "object"
-				},
-				"propagation_seconds": {
-					"type": "integer",
-					"minimum": 0
-				},
-				"key_type": {
-					"type": "string",
-					"enum": ["rsa", "ecdsa"],
-					"default": "rsa"
+					"type": "object",
+					"description": "Let's Encrypt only: details of the issued certificate (always an ECDSA P-384 key)"
 				}
 			},
 			"example": {

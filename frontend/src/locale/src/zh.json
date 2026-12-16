@@ -65,6 +65,12 @@
 	"action.view-details": {
 		"defaultMessage": "查看详情"
 	},
+	"angie-config.label": {
+		"defaultMessage": "自定义 Angie 配置"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# 在此输入您的自定义 Angie 配置，风险自负！"
+	},
 	"auditlogs": {
 		"defaultMessage": "审计日志"
 	},
@@ -110,44 +116,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "不支持受密码保护的密钥文件。"
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "凭据文件内容"
+	"certificates.dns.delegation": {
+		"defaultMessage": "对于每个域名（以及每个通配符域名的基础域名），请通过 NS 记录将 _acme-challenge 子域名委派到此服务器，例如："
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "此插件需要一个包含 API 令牌或提供商其他凭证的配置文件"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "此数据将以明文形式存储在数据库和文件中！"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "传播时间 (秒)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "留空以使用插件默认值。等待DNS传播的秒数。"
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS 提供商"
+	"certificates.dns.port-note": {
+		"defaultMessage": "此服务器的 UDP 53 端口必须可从互联网访问（在 Docker 中发布 53/udp）。"
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "本节需要您具备一些关于 Certbot 及其 DNS 插件的知识，请参阅相应插件的官方文档。"
+		"defaultMessage": "Angie 使用自带的 DNS 服务器响应 DNS-01 质询。无需 DNS 服务商的 API 凭据，但必须先完成 DNS 委派。"
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "在此域名下找到了一个服务器，但它似乎不是 Nginx 代理管理器。请确保您的域名指向 NPM 实例运行的 IP 地址。"
+		"defaultMessage": "在此域名下找到了一个服务器，但它似乎不是 Angie 代理管理器。请确保您的域名指向 APM 实例运行的 IP 地址。"
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "由于与site24x7.com通信错误，无法检查可达性。"
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "此域名下没有可用的服务器。请确保您的域名存在并指向NPM实例运行的 IP 地址，如有必要，请在路由器中转发 80 端口。"
+		"defaultMessage": "此域名下没有可用的服务器。请确保您的域名存在并指向APM实例运行的 IP 地址，如有必要，请在路由器中转发 80 端口。"
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "您的服务器可以访问，应该可以创建证书。"
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "在此域名下找到了一个服务器，但它返回了意外的状态码 {code}。它是 NPM 服务器吗？请确保您的域名指向NPM实例运行的 IP 地址。"
+		"defaultMessage": "在此域名下找到了一个服务器，但它返回了意外的状态码 {code}。它是 APM 服务器吗？请确保您的域名指向APM实例运行的 IP 地址。"
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "在此域名下找到了一个服务器，但它返回了意外的数据。它是 NPM 服务器吗？请确保您的域名指向 NPM 实例运行的 IP 地址。"
+		"defaultMessage": "在此域名下找到了一个服务器，但它返回了意外的数据。它是 APM 服务器吗？请确保您的域名指向 APM 实例运行的 IP 地址。"
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "测试结果"
@@ -159,13 +153,10 @@
 		"defaultMessage": "密钥类型"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA 兼容性更好，ECDSA 更快更安全但旧系统可能不支持"
+		"defaultMessage": "Let's Encrypt 证书始终使用 ECDSA P-384 密钥签发，并由 Angie 自动续期。"
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "使用 Let's Encrypt"
@@ -347,9 +338,6 @@
 	"expires.on": {
 		"defaultMessage": "过期时间: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "在 Github 上复刻 (Fork) 本项目"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "阻止常见攻击"
 	},
@@ -391,12 +379,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "登录您的账户"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "自定义 Nginx 配置"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# 在此输入您的自定义 Nginx 配置，风险自负！"
 	},
 	"no-permission-error": {
 		"defaultMessage": "您无权查看此内容。"
@@ -564,7 +546,7 @@
 		"defaultMessage": "欢迎页面"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "当 Nginx 遇到未知主机时显示什么"
+		"defaultMessage": "当 Angie 遇到未知主机时显示什么"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "自定义 HTML"

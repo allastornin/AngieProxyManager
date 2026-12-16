@@ -143,6 +143,12 @@
 	"action.view-details": {
 		"defaultMessage": "자세히 보기"
 	},
+	"angie-config.label": {
+		"defaultMessage": "사용자 지정 Angie 설정"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# 위험을 감수하고 여기에 사용자 지정 Angie 설정을 입력하세요!"
+	},
 	"auditlogs": {
 		"defaultMessage": "감사 로그"
 	},
@@ -191,47 +197,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "비밀번호로 보호된 키 파일은 지원되지 않습니다."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "자격 증명 파일 내용"
+	"certificates.dns.delegation": {
+		"defaultMessage": "각 도메인(및 각 와일드카드의 기본 도메인)마다 _acme-challenge 하위 도메인을 NS 레코드로 이 서버에 위임하세요. 예:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "이 플러그인을 사용하려면 DNS 공급자의 API 토큰 또는 기타 자격 증명이 포함된 설정 파일이 필요합니다."
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "입력한 정보는 데이터베이스와 파일에 평문으로 저장됩니다."
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "DNS 전파 대기 시간(초)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "비워 두면 플러그인 기본값을 사용합니다. DNS 전파를 기다릴 시간(초)입니다."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS 공급자"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "공급자를 선택하세요..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "이 서버의 UDP 53번 포트는 인터넷에서 접근할 수 있어야 합니다(Docker에서는 53/udp를 게시하세요)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "이 항목을 사용하려면 Certbot과 DNS 플러그인에 대한 지식이 어느 정도 필요합니다. 각 플러그인의 문서를 참고하세요."
+		"defaultMessage": "Angie는 자체 DNS 서버로 DNS-01 챌린지에 응답합니다. DNS 공급자 API 자격 증명은 필요 없지만, 먼저 DNS를 위임해야 합니다."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "해당 도메인에서 서버가 발견되었지만 Nginx Proxy Manager가 아닌 것으로 보입니다. 도메인이 NPM이 실행 중인 IP를 가리키는지 확인하세요."
+		"defaultMessage": "해당 도메인에서 서버가 발견되었지만 Angie Proxy Manager가 아닌 것으로 보입니다. 도메인이 APM이 실행 중인 IP를 가리키는지 확인하세요."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "site24x7.com과 통신하는 중 오류가 발생해 접근 가능 여부를 확인하지 못했습니다."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "해당 도메인에서 사용 가능한 서버를 찾을 수 없습니다. 도메인이 존재하고 NPM이 실행 중인 IP를 가리키는지, 필요한 경우 라우터에서 80번 포트가 포워딩되어 있는지 확인하세요."
+		"defaultMessage": "해당 도메인에서 사용 가능한 서버를 찾을 수 없습니다. 도메인이 존재하고 APM이 실행 중인 IP를 가리키는지, 필요한 경우 라우터에서 80번 포트가 포워딩되어 있는지 확인하세요."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "서버에 정상적으로 접근할 수 있어 인증서를 발급할 수 있을 것으로 보입니다."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "해당 도메인에서 서버가 발견되었지만 예상하지 못한 상태 코드({code})를 반환했습니다. NPM 서버가 맞나요? 도메인이 NPM이 실행 중인 IP를 가리키는지 확인하세요."
+		"defaultMessage": "해당 도메인에서 서버가 발견되었지만 예상하지 못한 상태 코드({code})를 반환했습니다. APM 서버가 맞나요? 도메인이 APM이 실행 중인 IP를 가리키는지 확인하세요."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "해당 도메인에서 서버가 발견되었지만 예상하지 못한 데이터를 반환했습니다. NPM 서버가 맞나요? 도메인이 NPM이 실행 중인 IP를 가리키는지 확인하세요."
+		"defaultMessage": "해당 도메인에서 서버가 발견되었지만 예상하지 못한 데이터를 반환했습니다. APM 서버가 맞나요? 도메인이 APM이 실행 중인 IP를 가리키는지 확인하세요."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "테스트 결과"
@@ -243,13 +234,10 @@
 		"defaultMessage": "키 유형"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA는 호환성이 좋고, ECDSA는 더 빠르고 안전하지만 오래된 시스템에서는 지원되지 않을 수 있습니다"
+		"defaultMessage": "Let's Encrypt 인증서는 항상 ECDSA P-384 키로 발급되며 Angie가 자동으로 갱신합니다."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "Let's Encrypt로 발급"
@@ -434,9 +422,6 @@
 	"expires.on": {
 		"defaultMessage": "만료일: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "GitHub에서 포크하기"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "일반적인 취약점 공격 차단"
 	},
@@ -477,7 +462,7 @@
 		"defaultMessage": "불러오는 중…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "사용자 지정 Nginx 설정 있음"
+		"defaultMessage": "사용자 지정 Angie 설정 있음"
 	},
 	"location.filter": {
 		"defaultMessage": "경로 또는 전달 대상으로 필터링"
@@ -544,12 +529,6 @@
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "이 파일의 최근 내용 일부만 표시됩니다."
-	},
-	"nginx-config.label": {
-		"defaultMessage": "사용자 지정 Nginx 설정"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# 위험을 감수하고 여기에 사용자 지정 Nginx 설정을 입력하세요!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "이 내용을 볼 권한이 없습니다."
@@ -784,9 +763,6 @@
 	},
 	"test": {
 		"defaultMessage": "테스트"
-	},
-	"update-available": {
-		"defaultMessage": "업데이트 가능: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "사용자"

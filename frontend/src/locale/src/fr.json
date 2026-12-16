@@ -143,6 +143,12 @@
 	"action.view-details": {
 		"defaultMessage": "Voir les détails"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Configuration Angie personnalisée"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Mettez ici votre configuration Angie personnalisée à vos risques et périls !"
+	},
 	"auditlogs": {
 		"defaultMessage": "Journaux d'audit"
 	},
@@ -191,47 +197,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Les fichiers de clé protégés par une passphrase ne sont pas acceptés."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Contenu du fichier d'identifiants"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Pour chaque domaine (et le domaine de base de chaque wildcard), déléguez le sous-domaine _acme-challenge à ce serveur avec un enregistrement NS, par exemple :"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Ce plugin nécessite un fichier de configuration contenant un jeton d'API ou d'autres informations d'identification pour votre fournisseur."
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Ces données seront stockées en clair dans la base de données et dans un fichier !"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Délai de propagation (secondes)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Laisser vide pour utiliser la valeur par défaut du plugin. Nombre de secondes à attendre pour la propagation DNS."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "Fournisseur DNS"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Sélectionner un fournisseur..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "Le port UDP 53 de ce serveur doit être accessible depuis Internet (publiez 53/udp dans Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Cette section requiert une certaine connaissance de Certbot et de ses plugins DNS. Veuillez consulter la documentation des plugins correspondants."
+		"defaultMessage": "Angie répond au challenge DNS-01 avec son propre serveur DNS. Aucun identifiant d'API de fournisseur DNS n'est nécessaire, mais le DNS doit d'abord être délégué."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Un serveur a été trouvé sur ce domaine, mais il ne semble pas s'agir de Nginx Proxy Manager. Veuillez vérifier que votre domaine pointe bien vers l'adresse IP où votre instance NPM est exécutée."
+		"defaultMessage": "Un serveur a été trouvé sur ce domaine, mais il ne semble pas s'agir de Angie Proxy Manager. Veuillez vérifier que votre domaine pointe bien vers l'adresse IP où votre instance APM est exécutée."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Impossible de vérifier l'accessibilité en raison d'une erreur de communication avec site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Aucun serveur n'est disponible pour ce domaine. Veuillez vérifier que votre domaine existe et pointe vers l'adresse IP où votre instance NPM est exécutée. Si nécessaire, le port 80 est ouvert dans votre routeur."
+		"defaultMessage": "Aucun serveur n'est disponible pour ce domaine. Veuillez vérifier que votre domaine existe et pointe vers l'adresse IP où votre instance APM est exécutée. Si nécessaire, le port 80 est ouvert dans votre routeur."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Votre serveur est accessible et la création de certificats devrait être possible."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Un serveur a été trouvé sur ce domaine, mais il a renvoyé un code d'état inattendu {code}. S'agit-il du serveur NPM ? Veuillez vérifier que votre domaine pointe bien vers l'adresse IP où votre instance NPM est exécutée."
+		"defaultMessage": "Un serveur a été trouvé sur ce domaine, mais il a renvoyé un code d'état inattendu {code}. S'agit-il du serveur APM ? Veuillez vérifier que votre domaine pointe bien vers l'adresse IP où votre instance APM est exécutée."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Un serveur a été trouvé sur ce domaine, mais il a renvoyé des données inattendues. S'agit-il du serveur NPM ? Veuillez vérifier que votre domaine pointe bien vers l'adresse IP où votre instance NPM est exécutée."
+		"defaultMessage": "Un serveur a été trouvé sur ce domaine, mais il a renvoyé des données inattendues. S'agit-il du serveur APM ? Veuillez vérifier que votre domaine pointe bien vers l'adresse IP où votre instance APM est exécutée."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Résultats du test"
@@ -243,13 +234,10 @@
 		"defaultMessage": "Type de clé"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA est largement répandu, ECDSA est plus rapide et plus sécurisé, mais peut ne pas être supporté par les systèmes plus anciens"
+		"defaultMessage": "Les certificats Let's Encrypt sont toujours émis avec une clé ECDSA P-384 et renouvelés automatiquement par Angie."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "avec Let's Encrypt"
@@ -434,9 +422,6 @@
 	"expires.on": {
 		"defaultMessage": "Expire le {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Forkez-moi sur GitHub"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Bloquer les exploits courants"
 	},
@@ -477,7 +462,7 @@
 		"defaultMessage": "Chargement…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "Configuration Nginx personnalisée"
+		"defaultMessage": "Configuration Angie personnalisée"
 	},
 	"location.filter": {
 		"defaultMessage": "Filtrer par chemin ou destination"
@@ -544,12 +529,6 @@
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Seule la partie la plus récente de ce fichier est affichée."
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Configuration Nginx personnalisée"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Mettez ici votre configuration Nginx personnalisée à vos risques et périls !"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Vous n'avez pas la permission de voir ce contenu."
@@ -735,7 +714,7 @@
 		"defaultMessage": "Page de félicitations"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Ce qu'il faut afficher lorsqu'un hôte inconnu est détecté par Nginx"
+		"defaultMessage": "Ce qu'il faut afficher lorsqu'un hôte inconnu est détecté par Angie"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "HTML personnalisé"
@@ -784,9 +763,6 @@
 	},
 	"test": {
 		"defaultMessage": "Test"
-	},
-	"update-available": {
-		"defaultMessage": "Mise à jour disponible : {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Utilisateur"

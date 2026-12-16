@@ -1,24 +1,27 @@
 ## Certificaten Hulp
 
+Let's Encrypt certificaten worden aangevraagd en verlengd door de ingebouwde ACME-module
+van Angie. Ze gebruiken altijd een ECDSA P-384 sleutel en worden ongeveer 30 dagen voor
+het verlopen automatisch verlengd.
+
 ### HTTP Certificaat
 
 Een HTTP gevalideerd certificaat betekent dat Let's Encrypt servers
-zullen proberen om over HTTP te bereiken (niet HTTPS!) en als dat gelukt is, zal
-jouw certificaat worden uitgegeven.
+zullen proberen jouw domeinen over HTTP (niet HTTPS!) op poort 80 te bereiken en als dat lukt, zal
+jouw certificaat worden uitgegeven. Angie beantwoordt deze verzoeken zelf.
 
-Voor deze zal je een _Proxy Host_ moeten hebben die is toegankelijk via HTTP en
-die naar deze Nginx installatie wijst. Nadat een certificaat is uitgegeven kan je
-de _Proxy Host_ wijzigen om ook HTTPS toegang te geven. Maar de _Proxy Host_ zal
-nog moeten worden geconfigureerd voor HTTP toegang om het certificaat te verlengen.
+Voor deze methode moeten jouw domein(en) naar deze server wijzen en moet poort 80
+bereikbaar zijn vanaf internet. Je hoeft niet eerst een _Proxy Host_ aan te maken, en
+hosts die HTTPS afdwingen blijven gewoon werken.
 
 Dit proces ondersteunt geen domeinen met wildcards.
 
 ### DNS Certificaat
 
-Een DNS gevalideerd certificaat zal gebruik maken van een DNS Provider plugin. De
-DNS Provider zal tijdelijke records op jouw domein maken en Let's Encrypt zal deze
-records opvragen om te controleren of je de eigenaar bent. Als dat is gecontroleerd
-is zal Let's Encrypt het certificaat uitgeven.
+Een DNS gevalideerd certificaat wordt bevestigd door de ingebouwde DNS-server van Angie,
+dus je hebt geen account of API-sleutels bij een DNS Provider nodig. Delegeer het
+subdomein `_acme-challenge` van elk domein met een NS-record naar deze server en zorg
+dat UDP-poort 53 van deze server bereikbaar is vanaf internet.
 
 Je hebt geen _Proxy Host_ nodig om dit soort certificaat aan te vragen. Je hebt dus
 geen HTTP _Proxy Host_ nodig.

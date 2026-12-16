@@ -2,24 +2,18 @@
 
 ## Supported Versions
 
-Only the latest stable release receives security updates.
-Older versions are not actively maintained.
+Only the latest release receives security updates.
 
-| Version | Supported |
-| ------- | --------- |
-| 2.16.x (latest) | :white_check_mark: |
-| < 2.16.0 | :x: |
+Docker images: `ghcr.io/allastornin/angie-proxy-manager:latest` and the version tags.
 
-Docker images: `jc21/nginx-proxy-manager:latest`, `jc21/nginx-proxy-manager:2`
-
-See all releases: https://github.com/NginxProxyManager/nginx-proxy-manager/releases
+Releases: https://github.com/allastornin/AngieProxyManager/releases
 
 ## Reporting a Vulnerability
 
-**Do NOT open a public GitHub Issue to report a security vulnerability.**
+**Do NOT open a public GitHub issue to report a security vulnerability.**
 
 Use GitHub's private vulnerability reporting:
-https://github.com/NginxProxyManager/nginx-proxy-manager/security/advisories/new
+https://github.com/allastornin/AngieProxyManager/security/advisories/new
 
 Please include:
 - Affected version (Docker image tag or release)

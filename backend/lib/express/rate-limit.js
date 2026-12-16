@@ -28,10 +28,10 @@ const cleanupTimer = setInterval(() => {
 }, 120000);
 cleanupTimer.unref();
 
-// Generated at container start (prepare/45-admin-port.sh) and sent by the admin nginx as
-// X-NPM-Peer-Secret alongside X-NPM-Peer-Addr. Unset (development, or a mounted production.conf)
+// Generated at container start (prepare/45-admin-port.sh) and sent by the admin angie as
+// X-APM-Peer-Secret alongside X-APM-Peer-Addr. Unset (development, or a mounted production.conf)
 // means the header is never trusted.
-const peerSecret = Buffer.from(process.env.NPM_PEER_SECRET || "");
+const peerSecret = Buffer.from(process.env.APM_PEER_SECRET || "");
 
 const hasPeerSecret = (value) => {
 	if (!peerSecret.length || typeof value !== "string") {
@@ -42,13 +42,13 @@ const hasPeerSecret = (value) => {
 };
 
 /**
- * The address to rate limit on: the TCP peer of the admin nginx, which it passes as
- * X-NPM-Peer-Addr ($realip_remote_addr). That header is only honoured from a loopback socket
- * carrying the startup secret, so it can only have come from the admin nginx: a proxy host or
+ * The address to rate limit on: the TCP peer of the admin angie, which it passes as
+ * X-APM-Peer-Addr ($realip_remote_addr). That header is only honoured from a loopback socket
+ * carrying the startup secret, so it can only have come from the admin angie: a proxy host or
  * stream forwarding to the backend port is also a loopback peer, but can't know the secret.
- * The realip-resolved client address is deliberately not used: nginx trusts X-Real-IP from
+ * The realip-resolved client address is deliberately not used: angie trusts X-Real-IP from
  * private ranges, so a client on the LAN or Docker network could pick a new address, and a fresh
- * bucket, on every request. Behind another proxy (including an NPM proxy host in front of the
+ * bucket, on every request. Behind another proxy (including an APM proxy host in front of the
  * admin UI) this resolves to that proxy's address.
  *
  * @param   {Object} req
@@ -57,8 +57,8 @@ const hasPeerSecret = (value) => {
 export const getClientIp = (req) => {
 	const socketAddr = req.socket?.remoteAddress || "unknown";
 	const isLoopback = socketAddr === "127.0.0.1" || socketAddr === "::1" || socketAddr === "::ffff:127.0.0.1";
-	const trusted = isLoopback && hasPeerSecret(req.headers["x-npm-peer-secret"]);
-	const peerAddr = trusted ? req.headers["x-npm-peer-addr"]?.trim() : null;
+	const trusted = isLoopback && hasPeerSecret(req.headers["x-apm-peer-secret"]);
+	const peerAddr = trusted ? req.headers["x-apm-peer-addr"]?.trim() : null;
 	return peerAddr || socketAddr;
 };
 

@@ -65,6 +65,12 @@
 	"action.view-details": {
 		"defaultMessage": "詳細"
 	},
+	"angie-config.label": {
+		"defaultMessage": "カスタムAngie設定"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Enter your custom Angie configuration here at your own risk!"
+	},
 	"auditlogs": {
 		"defaultMessage": "監査ログ"
 	},
@@ -110,44 +116,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "パスワードによって保護されたキーファイルはサポートされていません"
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "資格情報ファイルの内容"
+	"certificates.dns.delegation": {
+		"defaultMessage": "各ドメイン（およびワイルドカードの各ベースドメイン）について、_acme-challenge サブドメインを NS レコードでこのサーバーに委任してください。例:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "このプラグインはプロバイダーのAPIキーか認証情報を含む設定ファイルが必要です"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "このデータはファイルとデータベースにプレーンテキストとして保存されます"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "DNS伝播時間(秒)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "DNSの伝搬時間を秒で指定します。空にするとデフォルトの値を使用します。"
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNSプロバイダー"
+	"certificates.dns.port-note": {
+		"defaultMessage": "このサーバーの UDP ポート 53 にインターネットからアクセスできる必要があります（Docker では 53/udp を公開してください）。"
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "このセクションはCertbotとそのDNSプラグインの知識が必要です。各プラグインのドキュメントを参照してください。"
+		"defaultMessage": "Angie は独自の DNS サーバーで DNS-01 チャレンジに応答します。DNS プロバイダーの API 認証情報は不要ですが、事前に DNS を委任しておく必要があります。"
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "このドメインはNginx Proxy Managerではないサーバーを指しているようです。ドメインがこのNPMインスタンスを指していることを確認してください。"
+		"defaultMessage": "このドメインはAngie Proxy Managerではないサーバーを指しているようです。ドメインがこのAPMインスタンスを指していることを確認してください。"
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "site24x7.comへの接続でエラーが発生し、到達性チェックに失敗しました"
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "このドメインには利用可能なサーバーがありません。ドメインが存在し、NPMインスタンスのIPアドレスを指していること、必要に応じてルーターでポート80が転送されていることを確認してください。"
+		"defaultMessage": "このドメインには利用可能なサーバーがありません。ドメインが存在し、APMインスタンスのIPアドレスを指していること、必要に応じてルーターでポート80が転送されていることを確認してください。"
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "サーバーへ到達可能であり、証明書の作成が可能です。"
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "このドメインでサーバーが見つかりましたが予期しないステータスコード {code} を返しました. NPMサーバーが動いていますか? ドメインがこのNPMインスタンスを指していることを確認してください。"
+		"defaultMessage": "このドメインでサーバーが見つかりましたが予期しないステータスコード {code} を返しました. APMサーバーが動いていますか? ドメインがこのAPMインスタンスを指していることを確認してください。"
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "このドメインでサーバーが見つかりましたが予期しないデータを返しました. NPMサーバーが動いていますか? ドメインがこのNPMインスタンスを指していることを確認してください。"
+		"defaultMessage": "このドメインでサーバーが見つかりましたが予期しないデータを返しました. APMサーバーが動いていますか? ドメインがこのAPMインスタンスを指していることを確認してください。"
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "テスト結果"
@@ -159,13 +153,10 @@
 		"defaultMessage": "鍵タイプ"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSAは広く互換性があり、ECDSAはより高速で安全ですが、古いシステムではサポートされていない場合があります"
+		"defaultMessage": "Let's Encrypt 証明書は常に ECDSA P-384 鍵で発行され、Angie によって自動的に更新されます。"
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "Let's Encryptを使用する"
@@ -341,9 +332,6 @@
 	"expires.on": {
 		"defaultMessage": "有効期限: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork me on Github"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "一般的なエクスプロイトをブロックする"
 	},
@@ -385,12 +373,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "アカウントにログイン"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "カスタムNginx設定"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Enter your custom Nginx configuration here at your own risk!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "これを表示する権限がありません"
@@ -555,7 +537,7 @@
 		"defaultMessage": "設定ページ"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "不明なホストを要求されたときにNginxが何を返すかを設定します"
+		"defaultMessage": "不明なホストを要求されたときにAngieが何を返すかを設定します"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "カスタムHTML"

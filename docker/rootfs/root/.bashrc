@@ -15,8 +15,8 @@ alias h='cd ~;clear;'
 . /etc/os-release
 
 echo -e -n '\E[1;34m'
-figlet -w 120 "NginxProxyManager"
-echo -e "\E[1;36mVersion \E[1;32m${NPM_BUILD_VERSION:-2.0.0-dev} (${NPM_BUILD_COMMIT:-dev}) ${NPM_BUILD_DATE:-0000-00-00}\E[1;36m, OpenResty \E[1;32m${OPENRESTY_VERSION:-unknown}\E[1;36m, ${ID:-debian} \E[1;32m${VERSION:-unknown}\E[1;36m, Certbot \E[1;32m$(certbot --version)\E[0m"
+figlet -w 120 "AngieProxyManager" 2>/dev/null || echo "AngieProxyManager"
+echo -e "\E[1;36mVersion \E[1;32m${APM_BUILD_VERSION:-2.0.0-dev} (${APM_BUILD_COMMIT:-dev}) ${APM_BUILD_DATE:-0000-00-00}\E[1;36m, \E[1;32m$(angie -v 2>&1 | head -1)\E[1;36m, ${ID:-alpine} \E[1;32m${VERSION_ID:-unknown}\E[0m"
 echo -e -n '\E[1;34m'
-cat /built-for-arch
+cat /built-for-arch 2>/dev/null || true
 echo -e '\E[0m'

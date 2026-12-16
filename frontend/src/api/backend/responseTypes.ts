@@ -20,12 +20,6 @@ export interface LoginAsTokenResponse extends TokenResponse {
 	user: User;
 }
 
-export interface VersionCheckResponse {
-	current: string | null;
-	latest: string | null;
-	updateAvailable: boolean;
-}
-
 export interface TwoFactorChallengeResponse {
 	requires2fa: boolean;
 	challengeToken: string;

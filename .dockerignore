@@ -1,0 +1,6 @@
+backend/node_modules
+frontend/node_modules
+**/.git
+test/node_modules
+test/results
+docs

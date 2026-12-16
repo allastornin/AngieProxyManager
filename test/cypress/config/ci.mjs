@@ -1,7 +1,7 @@
 import { defineConfig } from 'cypress';
 import pluginSetup from '../plugins/index.mjs';
 
-const adminPort = process.env.NPM_ADMIN_PORT ?? 81;
+const adminPort = process.env.APM_ADMIN_PORT ?? 81;
 
 export default defineConfig({
 	allowCypressEnv: false,

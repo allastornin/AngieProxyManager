@@ -131,6 +131,12 @@
 	"action.view-details": {
 		"defaultMessage": "Részletek megtekintése"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Egyéni Angie konfiguráció"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Adja meg az egyéni Angie konfigurációját itt, saját felelősségére!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Audit naplók"
 	},
@@ -179,47 +185,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Jelszóval védett kulcsfájlok nem támogatottak."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Hitelesítő fájl tartalma"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Minden domainnél (és minden helyettesítő karakteres domain alapdomainjénél) delegálja az _acme-challenge aldomaint erre a szerverre egy NS rekorddal, például:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Ez a plugin egy konfigurációs fájlt igényel, amely API tokent vagy egyéb hitelesítő adatokat tartalmaz a szolgáltatóhoz"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Ezek az adatok sima szövegként lesznek tárolva az adatbázisban és egy fájlban!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Propagálási másodpercek"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Hagyja üresen a plugin alapértelmezett értékének használatához. Másodpercek száma a DNS propagálás megvárásához."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS szolgáltató"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Válasszon szolgáltatót..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "A szerver 53-as UDP portjának elérhetőnek kell lennie az internetről (Dockerben tegye közzé az 53/udp portot)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Ez a szakasz némi ismeretet igényel a Certbot-ról és a DNS plugin-jeiről. Kérjük, olvassa el a megfelelő plugin dokumentációját."
+		"defaultMessage": "Az Angie a saját DNS szerverével válaszol a DNS-01 kihívásra. Nincs szükség a DNS szolgáltató API hitelesítő adataira, de előbb delegálni kell a DNS-t."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Található szerver ezen a domain-en, de nem úgy tűnik, hogy Nginx Proxy Manager lenne. Kérjük, győződjön meg róla, hogy a domain arra az IP címre mutat, ahol az NPM példánya fut."
+		"defaultMessage": "Található szerver ezen a domain-en, de nem úgy tűnik, hogy Angie Proxy Manager lenne. Kérjük, győződjön meg róla, hogy a domain arra az IP címre mutat, ahol az APM példánya fut."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Az elérhetőség ellenőrzése sikertelen a site24x7.com kommunikációs hiba miatt."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Nincs elérhető szerver ezen a domain-en. Kérjük, győződjön meg róla, hogy a domain létezik és arra az IP címre mutat, ahol az NPM példánya fut, és szükség esetén a 80-as port továbbítva van a routerében."
+		"defaultMessage": "Nincs elérhető szerver ezen a domain-en. Kérjük, győződjön meg róla, hogy a domain létezik és arra az IP címre mutat, ahol az APM példánya fut, és szükség esetén a 80-as port továbbítva van a routerében."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "A szerver elérhető és a tanúsítványok létrehozása lehetséges lesz."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Található szerver ezen a domain-en, de váratlan {code} státuszkódot adott vissza. Ez az NPM szerver? Kérjük, győződjön meg róla, hogy a domain arra az IP címre mutat, ahol az NPM példánya fut."
+		"defaultMessage": "Található szerver ezen a domain-en, de váratlan {code} státuszkódot adott vissza. Ez az APM szerver? Kérjük, győződjön meg róla, hogy a domain arra az IP címre mutat, ahol az APM példánya fut."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Található szerver ezen a domain-en, de váratlan adatot adott vissza. Ez az NPM szerver? Kérjük, győződjön meg róla, hogy a domain arra az IP címre mutat, ahol az NPM példánya fut."
+		"defaultMessage": "Található szerver ezen a domain-en, de váratlan adatot adott vissza. Ez az APM szerver? Kérjük, győződjön meg róla, hogy a domain arra az IP címre mutat, ahol az APM példánya fut."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Teszt eredmények"
@@ -231,13 +222,10 @@
 		"defaultMessage": "Kulcs típus"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "Az RSA széles körben kompatibilis, az ECDSA gyorsabb és biztonságosabb, de nem biztos, hogy régebbi rendszerek támogatják"
+		"defaultMessage": "A Let's Encrypt tanúsítványok mindig ECDSA P-384 kulccsal készülnek, és az Angie automatikusan megújítja őket."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "Let's Encrypt-tel"
@@ -413,9 +401,6 @@
 	"expires.on": {
 		"defaultMessage": "Lejár: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork-olj a GitHub-on"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Gyakori exploitok blokkolása"
 	},
@@ -472,12 +457,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Jelentkezzen be a fiókjába"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Egyéni Nginx konfiguráció"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Adja meg az egyéni Nginx konfigurációját itt, saját felelősségére!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Nincs jogosultsága ennek megtekintéséhez."
@@ -663,7 +642,7 @@
 		"defaultMessage": "Gratulálunk oldal"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Mit mutasson az Nginx ismeretlen Kiszolgáló esetén"
+		"defaultMessage": "Mit mutasson az Angie ismeretlen Kiszolgáló esetén"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Egyéni HTML"
@@ -712,9 +691,6 @@
 	},
 	"test": {
 		"defaultMessage": "Teszt"
-	},
-	"update-available": {
-		"defaultMessage": "Frissítés elérhető: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Felhasználó"

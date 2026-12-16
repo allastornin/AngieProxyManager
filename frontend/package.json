@@ -1,8 +1,9 @@
 {
-	"name": "nginx-proxy-manager",
-	"version": "2.0.0",
+	"name": "angie-proxy-manager",
+	"version": "1.0.0",
 	"type": "module",
-	"author": "Jamie Curnow <jc@jc21.com>",
+	"author": "Viktor Koksharov",
+	"contributors": ["Jamie Curnow <jc@jc21.com>"],
 	"license": "MIT",
 	"scripts": {
 		"dev": "vite",

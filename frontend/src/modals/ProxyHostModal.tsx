@@ -12,7 +12,7 @@ import {
 	HasPermission,
 	Loading,
 	LocationsFields,
-	NginxConfigField,
+	AngieConfigField,
 	SSLCertificateField,
 	SSLOptionsFields,
 } from "src/components";
@@ -375,7 +375,7 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 											</div>
 											{isAdmin && (
 												<div className="tab-pane" id="tab-advanced" role="tabpanel">
-													<NginxConfigField />
+													<AngieConfigField />
 												</div>
 											)}
 										</div>

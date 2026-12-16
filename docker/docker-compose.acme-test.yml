@@ -1,0 +1,72 @@
+# Local end-to-end test of Let's Encrypt issuance through Angie's ACME module.
+# step-ca acts as the ACME server; the test domain names below resolve to the APM
+# container inside the compose network, so HTTP-01 validation works offline. CoreDNS
+# sends _acme-challenge lookups to Angie's own DNS server, so DNS-01 (wildcards) works too.
+#
+#   docker build -f docker/Dockerfile -t apm:dev .
+#   docker compose -f docker/docker-compose.acme-test.yml up -d
+#   UI: http://localhost:18081
+services:
+  apm:
+    image: apm:dev
+    container_name: apm-test
+    ports:
+      - 18080:80
+      - 18081:81
+      - 18443:443
+    environment:
+      DB_SQLITE_FILE: "/data/database.sqlite"
+      INITIAL_ADMIN_EMAIL: "admin@example.com"
+      INITIAL_ADMIN_PASSWORD: "changeme123"
+      LE_SERVER: "https://ca.internal:9000/acme/acme/directory"
+      ACME_TIMEOUT: "120"
+      PUID: "${PUID:-0}"
+      PGID: "${PGID:-0}"
+    volumes:
+      - apm_data:/data
+    networks:
+      apmtest:
+        ipv4_address: 172.30.99.10
+        aliases:
+          - website1.example.com
+          - website2.example.com
+          - website3.example.com
+          - website4.example.com
+    depends_on:
+      - stepca
+
+  coredns:
+    image: coredns/coredns:1.12.4
+    container_name: apm-test-dns
+    command: ["-conf", "/Corefile"]
+    environment:
+      APM_IP: "172.30.99.10"
+    volumes:
+      - "./dev/Corefile:/Corefile:ro"
+    networks:
+      apmtest:
+        ipv4_address: 172.30.99.53
+
+  stepca:
+    image: smallstep/step-ca:0.30.2
+    container_name: apm-test-ca
+    environment:
+      DOCKER_STEPCA_INIT_NAME: "APM Test CA"
+      DOCKER_STEPCA_INIT_DNS_NAMES: "ca.internal,localhost"
+      DOCKER_STEPCA_INIT_ACME: "true"
+    command: ["/usr/local/bin/step-ca", "--password-file", "/home/step/secrets/password", "--resolver", "172.30.99.53:53", "/home/step/config/ca.json"]
+    networks:
+      apmtest:
+        aliases:
+          - ca.internal
+    depends_on:
+      - coredns
+
+volumes:
+  apm_data:
+
+networks:
+  apmtest:
+    ipam:
+      config:
+        - subnet: 172.30.99.0/24

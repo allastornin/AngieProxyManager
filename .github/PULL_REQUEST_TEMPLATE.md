@@ -2,12 +2,9 @@
 
 WARNINGS:
 
-1. An AI bot will comment on this PR! If you don't get a perfect score or don't
-address any issues raised, your PR won't get merged!
+1. Any PR without a description will be closed. The title is not enough!
 
-2. Any PR without a description will be closed. The title is not enough!
-
-3. Don't go creating a duplicate PR! Check that someone hasn't already created
+2. Don't go creating a duplicate PR! Check that someone hasn't already created
 something that tackles your fix and if so, help them first
 
 -->

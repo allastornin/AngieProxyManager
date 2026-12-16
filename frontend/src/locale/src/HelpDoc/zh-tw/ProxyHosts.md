@@ -4,4 +4,4 @@
 
 它可選擇代為處理 SSL 連線，適用於未內建 SSL 支援的服務。
 
-代理主機是 Nginx Proxy Manager 最常見的用途。
+代理主機是 Angie Proxy Manager 最常見的用途。

@@ -40,7 +40,7 @@ describe('Per-path Access Lists', () => {
 			});
 	};
 
-	// nginx reloads are signalled and return immediately, so the old
+	// angie reloads are signalled and return immediately, so the old
 	// config can still be served for a moment after an API change.
 	// Retry until the expected response is seen.
 	const waitForResponse = (path, creds, check, description) => {
@@ -62,7 +62,7 @@ describe('Per-path Access Lists', () => {
 	};
 
 	// Also checks the body so we know the page came from examplesite
-	// and not the NPM default site
+	// and not the APM default site
 	const expectPage = (path, creds, text) => {
 		waitForResponse(path, creds, (res) => res.status === '200' && res.body.includes(text), `200 with "${text}"`);
 	};
@@ -70,7 +70,7 @@ describe('Per-path Access Lists', () => {
 	const createAccessList = (list) => {
 		return cy.task('backendApiPost', {
 			token: token,
-			path:  '/api/nginx/access-lists',
+			path:  '/api/angie/access-lists',
 			data:  {
 				name:        list.name,
 				satisfy_any: false,
@@ -84,7 +84,7 @@ describe('Per-path Access Lists', () => {
 				clients: [],
 			}
 		}).then((data) => {
-			cy.validateSwaggerSchema('post', 201, '/nginx/access-lists', data);
+			cy.validateSwaggerSchema('post', 201, '/angie/access-lists', data);
 			expect(data).to.have.property('id');
 			expect(data.id).to.be.greaterThan(0);
 			return cy.wrap(data.id);
@@ -121,7 +121,7 @@ describe('Per-path Access Lists', () => {
 	it('Should be able to create a proxy host with a different access list per location', () => {
 		cy.task('backendApiPost', {
 			token: token,
-			path:  '/api/nginx/proxy-hosts',
+			path:  '/api/angie/proxy-hosts',
 			data:  {
 				domain_names:   [domain],
 				forward_scheme: 'http',
@@ -146,7 +146,7 @@ describe('Per-path Access Lists', () => {
 				ssl_forced:              false
 			}
 		}).then((data) => {
-			cy.validateSwaggerSchema('post', 201, '/nginx/proxy-hosts', data);
+			cy.validateSwaggerSchema('post', 201, '/angie/proxy-hosts', data);
 			expect(data).to.have.property('id');
 			expect(data.id).to.be.greaterThan(0);
 			hostId = data.id;
@@ -161,9 +161,9 @@ describe('Per-path Access Lists', () => {
 	it('Should persist the location access lists on the proxy host', () => {
 		cy.task('backendApiGet', {
 			token: token,
-			path:  `/api/nginx/proxy-hosts/${hostId}`,
+			path:  `/api/angie/proxy-hosts/${hostId}`,
 		}).then((data) => {
-			cy.validateSwaggerSchema('get', 200, '/nginx/proxy-hosts/{hostID}', data);
+			cy.validateSwaggerSchema('get', 200, '/angie/proxy-hosts/{hostID}', data);
 			expect(data.locations[0]).to.have.property('path', '/dashboard');
 			expect(data.locations[0]).to.have.property('access_list_id', alphaListId);
 			expect(data.locations[1]).to.have.property('path', '/profile');
@@ -192,7 +192,7 @@ describe('Per-path Access Lists', () => {
 
 		cy.task('backendApiPut', {
 			token: token,
-			path:  `/api/nginx/access-lists/${alphaListId}`,
+			path:  `/api/angie/access-lists/${alphaListId}`,
 			data:  {
 				name:        alpha.name,
 				satisfy_any: false,
@@ -206,7 +206,7 @@ describe('Per-path Access Lists', () => {
 				clients: [],
 			}
 		}).then((data) => {
-			cy.validateSwaggerSchema('put', 200, '/nginx/access-lists/{listID}', data);
+			cy.validateSwaggerSchema('put', 200, '/angie/access-lists/{listID}', data);
 			expect(data).to.have.property('id', alphaListId);
 		});
 
@@ -223,7 +223,7 @@ describe('Per-path Access Lists', () => {
 		// Host uses beta, /dashboard overrides with alpha, /missing has none and should inherit beta
 		cy.task('backendApiPut', {
 			token: token,
-			path:  `/api/nginx/proxy-hosts/${hostId}`,
+			path:  `/api/angie/proxy-hosts/${hostId}`,
 			data:  {
 				access_list_id: betaListId,
 				locations:      [
@@ -255,15 +255,15 @@ describe('Per-path Access Lists', () => {
 	it('Should remove a deleted access list from the host and locations using it', () => {
 		cy.task('backendApiDelete', {
 			token: token,
-			path:  `/api/nginx/access-lists/${betaListId}`,
+			path:  `/api/angie/access-lists/${betaListId}`,
 		}).then((data) => {
-			cy.validateSwaggerSchema('delete', 200, '/nginx/access-lists/{listID}', data);
+			cy.validateSwaggerSchema('delete', 200, '/angie/access-lists/{listID}', data);
 			expect(data).to.be.equal(true);
 		});
 
 		cy.task('backendApiGet', {
 			token: token,
-			path:  `/api/nginx/proxy-hosts/${hostId}`,
+			path:  `/api/angie/proxy-hosts/${hostId}`,
 		}).then((data) => {
 			expect(data).to.have.property('access_list_id', 0);
 			expect(data.locations[0]).to.have.property('access_list_id', alphaListId);
@@ -283,17 +283,17 @@ describe('Per-path Access Lists', () => {
 	it('Should be able to delete the proxy host and remaining access list', () => {
 		cy.task('backendApiDelete', {
 			token: token,
-			path:  `/api/nginx/proxy-hosts/${hostId}`,
+			path:  `/api/angie/proxy-hosts/${hostId}`,
 		}).then((data) => {
-			cy.validateSwaggerSchema('delete', 200, '/nginx/proxy-hosts/{hostID}', data);
+			cy.validateSwaggerSchema('delete', 200, '/angie/proxy-hosts/{hostID}', data);
 			expect(data).to.be.equal(true);
 		});
 
 		cy.task('backendApiDelete', {
 			token: token,
-			path:  `/api/nginx/access-lists/${alphaListId}`,
+			path:  `/api/angie/access-lists/${alphaListId}`,
 		}).then((data) => {
-			cy.validateSwaggerSchema('delete', 200, '/nginx/access-lists/{listID}', data);
+			cy.validateSwaggerSchema('delete', 200, '/angie/access-lists/{listID}', data);
 			expect(data).to.be.equal(true);
 		});
 	});

@@ -6,18 +6,14 @@ services:
   fullstack:
     image: "${IMAGE}:${BRANCH_LOWER}-ci-${BUILD_NUMBER}"
     environment:
-      TZ: "${TZ:-Australia/Brisbane}"
+      TZ: "${TZ:-Europe/Moscow}"
       DEBUG: "true"
       CI: "true"
       FORCE_COLOR: 1
-      # Required for DNS Certificate provisioning in CI
-      LE_SERVER: "https://ca.internal/acme/acme/directory"
-      REQUESTS_CA_BUNDLE: "/etc/ssl/certs/NginxProxyManager.crt"
+      # step-ca below is the ACME server for certificate tests
+      LE_SERVER: "https://ca.internal:9000/acme/acme/directory"
     volumes:
-      - "npm_data_ci:/data"
-      - "npm_le_ci:/etc/letsencrypt"
-      - "./dev/letsencrypt.ini:/etc/letsencrypt.ini:ro"
-      - "./dev/resolv.conf:/etc/resolv.conf:ro"
+      - "apm_data_ci:/data"
       - "/etc/localtime:/etc/localtime:ro"
     healthcheck:
       test: ["CMD", "/usr/bin/check-health"]
@@ -27,17 +23,21 @@ services:
       - "80/tcp"
       - "81/tcp"
       - "443/tcp"
+      - "53/udp"
       - "1500/tcp"
       - "1501/tcp"
       - "1502/tcp"
       - "1503/tcp"
     networks:
       fulltest:
+        ipv4_address: "${CI_SUBNET_PREFIX:-172.31.250}.10"
         aliases:
           - website1.example.com
           - website2.example.com
           - website3.example.com
           - website4.example.com
+    depends_on:
+      - stepca
 
   examplesite:
     image: "${IMAGE}-examplesite:ci-${BUILD_NUMBER}"
@@ -49,64 +49,32 @@ services:
     networks:
       - fulltest
 
-  stepca:
-    image: nginxproxymanager/testca
+  coredns:
+    image: coredns/coredns:1.12.4
+    command: ["-conf", "/Corefile"]
+    environment:
+      APM_IP: "${CI_SUBNET_PREFIX:-172.31.250}.10"
     volumes:
-      - "./dev/resolv.conf:/etc/resolv.conf:ro"
+      - "./dev/Corefile:/Corefile:ro"
+    networks:
+      fulltest:
+        ipv4_address: "${CI_SUBNET_PREFIX:-172.31.250}.53"
+
+  stepca:
+    image: smallstep/step-ca:0.30.2
+    environment:
+      DOCKER_STEPCA_INIT_NAME: "APM Test CA"
+      DOCKER_STEPCA_INIT_DNS_NAMES: "ca.internal,localhost"
+      DOCKER_STEPCA_INIT_ACME: "true"
+    command: ["/usr/local/bin/step-ca", "--password-file", "/home/step/secrets/password", "--resolver", "${CI_SUBNET_PREFIX:-172.31.250}.53:53", "/home/step/config/ca.json"]
+    volumes:
       - "/etc/localtime:/etc/localtime:ro"
     networks:
       fulltest:
         aliases:
           - ca.internal
-
-  pdns:
-    image: pschiffe/pdns-mysql:4.8
-    volumes:
-      - "/etc/localtime:/etc/localtime:ro"
-    environment:
-      PDNS_master: "yes"
-      PDNS_api: "yes"
-      PDNS_api_key: "npm"
-      PDNS_webserver: "yes"
-      PDNS_webserver_address: "0.0.0.0"
-      PDNS_webserver_password: "npm"
-      PDNS_webserver-allow-from: "127.0.0.0/8,192.0.0.0/8,10.0.0.0/8,172.0.0.0/8"
-      PDNS_version_string: "anonymous"
-      PDNS_default_ttl: 1500
-      PDNS_allow_axfr_ips: "127.0.0.0/8,192.0.0.0/8,10.0.0.0/8,172.0.0.0/8"
-      PDNS_gmysql_host: pdns-db
-      PDNS_gmysql_port: 3306
-      PDNS_gmysql_user: pdns
-      PDNS_gmysql_password: pdns
-      PDNS_gmysql_dbname: pdns
     depends_on:
-      - pdns-db
-    networks:
-      fulltest:
-        aliases:
-          - ns1.pdns
-          - ns2.pdns
-
-  pdns-db:
-    image: mariadb
-    environment:
-      MYSQL_ROOT_PASSWORD: "pdns"
-      MYSQL_DATABASE: "pdns"
-      MYSQL_USER: "pdns"
-      MYSQL_PASSWORD: "pdns"
-    volumes:
-      - "pdns_mysql_vol:/var/lib/mysql"
-      - "/etc/localtime:/etc/localtime:ro"
-      - "./dev/pdns-db.sql:/docker-entrypoint-initdb.d/01_init.sql:ro"
-    networks:
-      - fulltest
-
-  dnsrouter:
-    image: jc21/dnsrouter
-    volumes:
-      - ./dev/dnsrouter-config.json.tmp:/dnsrouter-config.json:ro
-    networks:
-      - fulltest
+      - coredns
 
   cypress:
     image: "${IMAGE}-cypress:ci-${BUILD_NUMBER}"
@@ -114,32 +82,21 @@ services:
       context: ../
       dockerfile: test/cypress/Dockerfile
     environment:
-      HTTP_PROXY: "squid:3128"
-      HTTPS_PROXY: "squid:3128"
-      NPM_ADMIN_PORT: 81
+      APM_ADMIN_PORT: 81
     volumes:
       - "cypress_logs:/test/results"
-      - "./dev/resolv.conf:/etc/resolv.conf:ro"
       - "/etc/localtime:/etc/localtime:ro"
     command: cypress run --browser chrome --config-file=cypress/config/ci.mjs --expose grepTags="-@isolated"
     networks:
       - fulltest
 
-  squid:
-    image: ubuntu/squid
-    volumes:
-      - "./dev/squid.conf:/etc/squid/squid.conf:ro"
-      - "./dev/resolv.conf:/etc/resolv.conf:ro"
-      - "/etc/localtime:/etc/localtime:ro"
-    networks:
-      - fulltest
-
 volumes:
   cypress_logs:
-  npm_data_ci:
-  npm_le_ci:
-  pdns_mysql_vol:
+  apm_data_ci:
 
 networks:
   fulltest:
-    name: "npm-${BRANCH_LOWER}-ci-${BUILD_NUMBER}"
+    name: "apm-${BRANCH_LOWER}-ci-${BUILD_NUMBER}"
+    ipam:
+      config:
+        - subnet: "${CI_SUBNET_PREFIX:-172.31.250}.0/24"

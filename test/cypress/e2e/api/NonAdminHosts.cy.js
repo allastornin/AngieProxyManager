@@ -52,7 +52,7 @@ describe('Non-admin host and permission rules', () => {
 			// Admin-owned host with an admin-written location config
 			cy.task('backendApiPost', {
 				token: token,
-				path:  '/api/nginx/proxy-hosts',
+				path:  '/api/angie/proxy-hosts',
 				data:  hostPayload({ locations: [location('/api', ADMIN_CONFIG)] }),
 			}).then((host) => {
 				hostId = host.id;
@@ -88,16 +88,16 @@ describe('Non-admin host and permission rules', () => {
 	});
 
 	it('Refused advanced config change does not request a certificate first', () => {
-		cy.task('backendApiGet', { token: token, path: '/api/nginx/certificates' }).then((before) => {
+		cy.task('backendApiGet', { token: token, path: '/api/angie/certificates' }).then((before) => {
 			cy.task('backendApiPut', {
 				token:         userToken,
-				path:          `/api/nginx/proxy-hosts/${hostId}`,
+				path:          `/api/angie/proxy-hosts/${hostId}`,
 				data:          { certificate_id: 'new', advanced_config: 'return 418;' },
 				returnOnError: true,
 			}).then((data) => {
 				expect(data).to.have.property('error');
 				expect(data.error.code).to.equal(403);
-				cy.task('backendApiGet', { token: token, path: '/api/nginx/certificates' }).then((after) => {
+				cy.task('backendApiGet', { token: token, path: '/api/angie/certificates' }).then((after) => {
 					expect(after.length).to.equal(before.length);
 				});
 			});
@@ -107,7 +107,7 @@ describe('Non-admin host and permission rules', () => {
 	it('Non-admin cannot add new location advanced config', () => {
 		cy.task('backendApiPut', {
 			token:         userToken,
-			path:          `/api/nginx/proxy-hosts/${hostId}`,
+			path:          `/api/angie/proxy-hosts/${hostId}`,
 			data:          { locations: [location('/api', ADMIN_CONFIG), location('/new', 'return 418;')] },
 			returnOnError: true,
 		}).then((data) => {
@@ -119,7 +119,7 @@ describe('Non-admin host and permission rules', () => {
 	it('Non-admin can rename a location and keep its admin config', () => {
 		cy.task('backendApiPut', {
 			token: userToken,
-			path:  `/api/nginx/proxy-hosts/${hostId}`,
+			path:  `/api/angie/proxy-hosts/${hostId}`,
 			data:  { locations: [location('/v2', ADMIN_CONFIG), location('/api', '')] },
 		}).then((data) => {
 			const byPath = Object.fromEntries(data.locations.map((l) => [l.path, l.advanced_config]));
@@ -132,7 +132,7 @@ describe('Non-admin host and permission rules', () => {
 		// The location form sends advanced_config "" for a new row
 		cy.task('backendApiPut', {
 			token: userToken,
-			path:  `/api/nginx/proxy-hosts/${hostId}`,
+			path:  `/api/angie/proxy-hosts/${hostId}`,
 			data:  { locations: [location('/v2', '')] },
 		}).then((data) => {
 			expect(data.locations).to.have.length(1);

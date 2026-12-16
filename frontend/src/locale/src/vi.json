@@ -143,6 +143,12 @@
 	"action.view-details": {
 		"defaultMessage": "Xem chi tiết"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Cấu hình Angie tùy chỉnh"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Nhập cấu hình Angie tùy chỉnh tại đây, bạn tự chịu rủi ro!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Nhật ký hoạt động"
 	},
@@ -191,65 +197,47 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Không hỗ trợ tệp khóa có đặt cụm mật khẩu bảo vệ."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Nội dung tệp thông tin xác thực"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Với mỗi tên miền (và tên miền gốc của mỗi wildcard), hãy ủy quyền tên miền con _acme-challenge cho máy chủ này bằng bản ghi NS, ví dụ:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Plugin này yêu cầu tệp cấu hình chứa mã thông báo API hoặc thông tin xác thực khác cho nhà cung cấp của bạn"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Dữ liệu này sẽ được lưu trữ dưới dạng bản rõ trong cơ sở dữ liệu và trong một tệp!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Thời gian lan truyền (giây)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Để trống để dùng giá trị mặc định của plugin. Số giây chờ bản ghi DNS lan truyền."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "Nhà cung cấp DNS"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Chọn nhà cung cấp…"
+	"certificates.dns.port-note": {
+		"defaultMessage": "Cổng UDP 53 của máy chủ này phải truy cập được từ internet (mở 53/udp trong Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Phần này yêu cầu một số kiến thức về Certbot và các plugin DNS của nó. Vui lòng tham khảo tài liệu plugin tương ứng."
+		"defaultMessage": "Angie xác thực DNS-01 bằng máy chủ DNS riêng của nó. Không cần thông tin API của nhà cung cấp DNS, nhưng phải ủy quyền DNS trước."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Tìm thấy một máy chủ tại tên miền này nhưng có vẻ không phải Nginx Proxy Manager. Vui lòng đảm bảo tên miền trỏ đến IP của máy đang chạy NPM."
+		"defaultMessage": "Tìm thấy một máy chủ tại tên miền này nhưng có vẻ không phải Angie Proxy Manager. Vui lòng đảm bảo tên miền trỏ đến IP của máy đang chạy APM."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Không thể kiểm tra khả năng truy cập do lỗi giao tiếp với site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Không có máy chủ nào tại tên miền này. Vui lòng đảm bảo tên miền tồn tại, trỏ đến IP của máy đang chạy NPM và nếu cần, cổng 80 đã được chuyển tiếp (port forwarding) trên router."
+		"defaultMessage": "Không có máy chủ nào tại tên miền này. Vui lòng đảm bảo tên miền tồn tại, trỏ đến IP của máy đang chạy APM và nếu cần, cổng 80 đã được chuyển tiếp (port forwarding) trên router."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Máy chủ của bạn truy cập được, có thể tiến hành tạo chứng chỉ."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Tìm thấy một máy chủ tại tên miền này nhưng nó trả về mã trạng thái không mong đợi {code}. Đây có phải máy chủ NPM không? Vui lòng đảm bảo tên miền trỏ đến IP của máy đang chạy NPM."
+		"defaultMessage": "Tìm thấy một máy chủ tại tên miền này nhưng nó trả về mã trạng thái không mong đợi {code}. Đây có phải máy chủ APM không? Vui lòng đảm bảo tên miền trỏ đến IP của máy đang chạy APM."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Tìm thấy một máy chủ tại tên miền này nhưng nó trả về dữ liệu không mong đợi. Đây có phải máy chủ NPM không? Vui lòng đảm bảo tên miền trỏ đến IP của máy đang chạy NPM."
+		"defaultMessage": "Tìm thấy một máy chủ tại tên miền này nhưng nó trả về dữ liệu không mong đợi. Đây có phải máy chủ APM không? Vui lòng đảm bảo tên miền trỏ đến IP của máy đang chạy APM."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Kết quả kiểm tra"
 	},
 	"certificates.http.warning": {
-		"defaultMessage": "Các tên miền này phải được cấu hình sẵn để trỏ đến máy chủ NPM này."
+		"defaultMessage": "Các tên miền này phải được cấu hình sẵn để trỏ đến máy chủ APM này."
 	},
 	"certificates.key-type": {
 		"defaultMessage": "Loại khóa"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA tương thích rộng rãi, ECDSA nhanh hơn và an toàn hơn nhưng có thể không được hỗ trợ bởi các hệ thống cũ"
+		"defaultMessage": "Chứng chỉ Let's Encrypt luôn được cấp với khóa ECDSA P-384 và được Angie tự động gia hạn."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "bằng Let's Encrypt"
@@ -434,9 +422,6 @@
 	"expires.on": {
 		"defaultMessage": "Hết hạn: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork dự án này trên Github"
-	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Bạn có các thay đổi chưa được lưu. Bạn có chắc chắn muốn hủy bỏ chúng không?"
 	},
@@ -480,7 +465,7 @@
 		"defaultMessage": "Đang tải…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "Có cấu hình Nginx tùy chỉnh"
+		"defaultMessage": "Có cấu hình Angie tùy chỉnh"
 	},
 	"location.filter": {
 		"defaultMessage": "Lọc theo đường dẫn hoặc đích"
@@ -547,12 +532,6 @@
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Chỉ hiển thị phần mới nhất của tệp này."
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Cấu hình Nginx tùy chỉnh"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Nhập cấu hình Nginx tùy chỉnh tại đây, bạn tự chịu rủi ro!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Bạn không có quyền xem nội dung này."
@@ -747,7 +726,7 @@
 		"defaultMessage": "Trang chúc mừng"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Nội dung hiển thị khi Nginx nhận yêu cầu tới tên miền không xác định"
+		"defaultMessage": "Nội dung hiển thị khi Angie nhận yêu cầu tới tên miền không xác định"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "HTML tùy chỉnh"
@@ -796,9 +775,6 @@
 	},
 	"test": {
 		"defaultMessage": "Kiểm tra"
-	},
-	"update-available": {
-		"defaultMessage": "Đã có bản cập nhật: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Người dùng"

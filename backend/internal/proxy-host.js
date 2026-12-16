@@ -6,7 +6,7 @@ import proxyHostModel, { scopeToOwnerOrAllowed } from "../models/proxy_host.js";
 import internalAuditLog from "./audit-log.js";
 import internalCertificate from "./certificate.js";
 import internalHost from "./host.js";
-import internalNginx from "./nginx.js";
+import internalAngie from "./angie.js";
 
 const omissions = () => {
 	return ["is_deleted", "owner.is_deleted"];
@@ -100,8 +100,8 @@ const internalProxyHost = {
 				});
 			})
 			.then(async (row) => {
-				// Configure nginx
-				return internalNginx.configure(proxyHostModel, "proxy_host", row).then(() => {
+				// Configure angie
+				return internalAngie.configure(proxyHostModel, "proxy_host", row).then(() => {
 					return row;
 				});
 			})
@@ -229,11 +229,11 @@ const internalProxyHost = {
 					})
 					.then(async (row) => {
 						if (!row.enabled) {
-							// No need to add nginx config if host is disabled
+							// No need to add angie config if host is disabled
 							return row;
 						}
-						// Configure nginx
-						return internalNginx.configure(proxyHostModel, "proxy_host", row).then((new_meta) => {
+						// Configure angie
+						return internalAngie.configure(proxyHostModel, "proxy_host", row).then((new_meta) => {
 							row.meta = new_meta;
 							return _.omit(internalHost.cleanRowCertificateMeta(row), omissions());
 						});
@@ -309,9 +309,9 @@ const internalProxyHost = {
 						is_deleted: 1,
 					})
 					.then(() => {
-						// Delete Nginx Config
-						return internalNginx.deleteConfig("proxy_host", row).then(() => {
-							return internalNginx.reload();
+						// Delete Angie Config
+						return internalAngie.deleteConfig("proxy_host", row).then(() => {
+							return internalAngie.reload();
 						});
 					})
 					.then(() => {
@@ -359,8 +359,8 @@ const internalProxyHost = {
 					enabled: 1,
 				});
 
-				// Configure nginx
-				await internalNginx.configure(proxyHostModel, "proxy_host", row);
+				// Configure angie
+				await internalAngie.configure(proxyHostModel, "proxy_host", row);
 
 				// Add to audit log
 				await internalAuditLog.add(access, {
@@ -404,9 +404,9 @@ const internalProxyHost = {
 						enabled: 0,
 					})
 					.then(() => {
-						// Delete Nginx Config
-						return internalNginx.deleteConfig("proxy_host", row).then(() => {
-							return internalNginx.reload();
+						// Delete Angie Config
+						return internalAngie.deleteConfig("proxy_host", row).then(() => {
+							return internalAngie.reload();
 						});
 					})
 					.then(() => {

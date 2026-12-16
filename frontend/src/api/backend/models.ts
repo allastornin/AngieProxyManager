@@ -51,7 +51,7 @@ export interface AuditLog {
 
 export type LogSourceType = "system" | "letsencrypt" | "host";
 export type LogHostType = "proxy" | "redirection" | "dead" | "stream";
-// Which of the two files nginx writes per host - named "channel", not "stream",
+// Which of the two files Angie writes per host - named "channel", not "stream",
 // to avoid confusion with the "stream" LogHostType (TCP/UDP stream hosts).
 export type LogChannel = "access" | "error";
 
@@ -232,10 +232,4 @@ export interface Setting {
 	description?: string;
 	value: string;
 	meta?: Record<string, any>;
-}
-
-export interface DNSProvider {
-	id: string;
-	name: string;
-	credentials: string;
 }

@@ -20,11 +20,11 @@ const Dashboard = () => {
 						<HasPermission section={PROXY_HOSTS} permission={VIEW} hideError>
 							<div className="col-sm-6 col-lg-3">
 								<a
-									href="/nginx/proxy"
+									href="/angie/proxy"
 									className="card card-sm card-link card-link-pop"
 									onClick={(e) => {
 										e.preventDefault();
-										navigate("/nginx/proxy");
+										navigate("/angie/proxy");
 									}}
 								>
 									<div className="card-body">
@@ -47,11 +47,11 @@ const Dashboard = () => {
 						<HasPermission section={REDIRECTION_HOSTS} permission={VIEW} hideError>
 							<div className="col-sm-6 col-lg-3">
 								<a
-									href="/nginx/redirection"
+									href="/angie/redirection"
 									className="card card-sm card-link card-link-pop"
 									onClick={(e) => {
 										e.preventDefault();
-										navigate("/nginx/redirection");
+										navigate("/angie/redirection");
 									}}
 								>
 									<div className="card-body">
@@ -75,11 +75,11 @@ const Dashboard = () => {
 						<HasPermission section={STREAMS} permission={VIEW} hideError>
 							<div className="col-sm-6 col-lg-3">
 								<a
-									href="/nginx/stream"
+									href="/angie/stream"
 									className="card card-sm card-link card-link-pop"
 									onClick={(e) => {
 										e.preventDefault();
-										navigate("/nginx/stream");
+										navigate("/angie/stream");
 									}}
 								>
 									<div className="card-body">
@@ -100,11 +100,11 @@ const Dashboard = () => {
 						<HasPermission section={DEAD_HOSTS} permission={VIEW} hideError>
 							<div className="col-sm-6 col-lg-3">
 								<a
-									href="/nginx/404"
+									href="/angie/404"
 									className="card card-sm card-link card-link-pop"
 									onClick={(e) => {
 										e.preventDefault();
-										navigate("/nginx/404");
+										navigate("/angie/404");
 									}}
 								>
 									<div className="card-body">

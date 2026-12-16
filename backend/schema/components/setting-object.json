@@ -20,7 +20,7 @@
 			"type": "string",
 			"description": "Meaningful description",
 			"minLength": 1,
-			"example": "What to show when Nginx is hit with an unknown Host"
+			"example": "What to show when Angie is hit with an unknown Host"
 		},
 		"value": {
 			"description": "Value in almost any form",

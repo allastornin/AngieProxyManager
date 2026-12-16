@@ -1,24 +1,46 @@
-# Cypress Test Suite
+# Test Suite
+
+API tests are written with Cypress and run against a full stack: APM, a test
+website on Angie, step-ca as the ACME server and CoreDNS, which sends
+`_acme-challenge` lookups for the test domains to Angie's built-in DNS server. So
+Let's Encrypt issuance (HTTP-01, DNS-01 and wildcards) is tested offline.
+
+## Running the full stack
+
+Build the image first (`./scripts/ci/frontend-build`, then
+`docker build -f docker/Dockerfile -t angie-proxy-manager:unknown-ci-0000 .`) and run
+one of the database stacks from the repository root:
+
+```
+./scripts/ci/fulltest-cypress sqlite cleanup
+./scripts/ci/fulltest-cypress mysql cleanup
+./scripts/ci/fulltest-cypress postgres cleanup
+```
+
+Results are written to `test/results`.
+
+## Running against the dev stack
+
+```
+./scripts/start-dev
+./scripts/cypress-dev
+```
 
 ## Host Header Regression Test
 
 Run `python3 test/host-header-smoke.py <built-image>` from the repository root.
-The backend CI build runs this check against the image it builds. It creates a
-disposable NPM container and renders a proxy host through the backend's normal
-configuration generator, including a custom location. A synthetic HTTPS upstream
-checks that the forwarded Host matches Origin and Referer, and echoes the request
-method, path and body. Coverage includes HTTP and HTTPS, explicit default and
-nonstandard ports, mixed-case names, IPv6 authorities, and HTTP/1.0 without Host.
-All test traffic and published Docker ports use loopback; the container and its
-anonymous volumes are removed on completion.
-
-## Running Locally
-
-```
-cd nginxproxymanager/test
-yarn install
-yarn run cypress
-```
+The CI image build (`scripts/ci/test-and-build`) runs this check against the image
+it builds. It creates a disposable APM container and renders a proxy host through
+the backend's normal configuration generator, including a custom location. A
+synthetic HTTPS upstream checks that the forwarded Host matches Origin and Referer,
+and echoes the request method, path and body. Coverage includes HTTP and HTTPS,
+explicit default and nonstandard ports, mixed-case names, IPv6 authorities, and
+HTTP/1.0 without Host. It also uses a dynamic upstream counter to prove cache hits
+and isolation between client authorities on ports 232 and 233. Requests and the
+upstream run in a `python:3.12-slim` helper container that shares the tested
+container's network namespace, so a remote Docker daemon needs no shared loopback
+interface or published ports; all containers and their anonymous volumes are
+removed on completion.
 
 ## VS Code
 
@@ -56,14 +78,3 @@ The ESLint extension only works on JavaScript files by default, so add the follo
 	"editor.formatOnSave": false,
 },
 ```
-
-## Forwarded Host image test
-
-Run `python3 test/host-header-smoke.py <built-image>` from the repository root.
-The test waits for the manager, generated HTTP/HTTPS proxy host, both location
-paths and its synthetic upstream. It verifies Host/Origin/Referer consistency,
-request bodies and HTTP/1.0 fallback, then uses a dynamic upstream counter to
-prove cache hits and isolation between client authorities on ports 232 and 233.
-Requests run through `docker exec`, so a remote Docker daemon or containerized
-CI agent needs no shared loopback interface or published ports. The CI image
-build script invokes this test against the image it just built.

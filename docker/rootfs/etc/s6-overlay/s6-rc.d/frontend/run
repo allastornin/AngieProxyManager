@@ -8,7 +8,7 @@ set -e
 if [ "$DEVELOPMENT" = 'true' ]; then
 	. /usr/bin/common.sh
 	cd /frontend || exit 1
-	HOME=$NPMHOME
+	HOME=$APMHOME
 	export HOME
 	mkdir -p /frontend/dist
 	chown -R "$PUID:$PGID" /frontend/dist

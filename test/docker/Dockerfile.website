@@ -1,6 +1,6 @@
-FROM nginx:stable
+FROM docker.angie.software/angie:1.12.6
 
-RUN rm -rf /etc/nginx/conf.d
-COPY nginx /etc/nginx
+RUN rm -rf /etc/angie/http.d /etc/angie/stream.d /etc/angie/angie.conf
+COPY angie /etc/angie
 COPY www /www
-RUN chown -R nginx:nginx /www
+RUN chown -R angie:angie /www

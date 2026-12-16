@@ -74,6 +74,12 @@
 	"action.view-details": {
 		"defaultMessage": "Féach Sonraí"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Cumraíocht Angie Saincheaptha"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Cuir isteach do chumraíocht saincheaptha Angie anseo ar do phriacal féin!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Logaí Iniúchta"
 	},
@@ -122,53 +128,44 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Ní thacaítear le comhaid eochair atá cosanta le frása faire."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Ábhar Comhaid Dintiúir"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Do gach fearann (agus do bhunfhearann gach cárta fiáin), tarmligh an fofhearann _acme-challenge chuig an bhfreastalaí seo le taifead NS, mar shampla:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Éilíonn an breiseán seo comhad cumraíochta ina bhfuil comhartha API nó dintiúir eile do do sholáthraí."
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Stórálfar an fhaisnéis seo mar théacs simplí sa bhunachar sonraí agus i gcomhad!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Soicindí Iolraithe"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Fág folamh chun luach réamhshocraithe na mbreiseán a úsáid. Líon na soicindí le fanacht le haghaidh iomadú DNS."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "Soláthraí DNS"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Roghnaigh Soláthraí..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "Caithfidh port UDP 53 an fhreastalaí seo a bheith inrochtana ón idirlíon (foilsigh 53/udp in Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Éilíonn an chuid seo roinnt eolais faoi Certbot agus a bhreiseáin DNS. Féach ar dhoiciméadacht na mbreiseán faoi seach, le do thoil."
+		"defaultMessage": "Freagraíonn Angie dúshlán DNS-01 lena fhreastalaí DNS féin. Níl dintiúir API ó sholáthraí DNS ag teastáil, ach caithfear DNS a tharmligean ar dtús."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Tá freastalaí aimsithe ag an bhfearann seo ach ní cosúil gur Bainisteoir Proxy Nginx atá ann. Déan cinnte go bhfuil do fhearann ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas NPM ag rith."
+		"defaultMessage": "Tá freastalaí aimsithe ag an bhfearann seo ach ní cosúil gur Bainisteoir Proxy Angie atá ann. Déan cinnte go bhfuil do fhearann ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas APM ag rith."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Theip ar sheiceáil an inrochtaineachta mar gheall ar earráid chumarsáide le site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Níl aon fhreastalaí ar fáil ag an bhfearann seo. Cinntigh le do thoil go bhfuil do fhearann ann agus go bhfuil sé ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas NPM ag rith agus más gá, go bhfuil port 80 curtha ar aghaidh i do ródaire."
+		"defaultMessage": "Níl aon fhreastalaí ar fáil ag an bhfearann seo. Cinntigh le do thoil go bhfuil do fhearann ann agus go bhfuil sé ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas APM ag rith agus más gá, go bhfuil port 80 curtha ar aghaidh i do ródaire."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Tá rochtain ar do fhreastalaí agus ba cheart go mbeadh sé indéanta deimhnithe a chruthú."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Tá freastalaí aimsithe ag an bhfearann seo ach thug sé cód stádais gan choinne {code} ar ais. An é an freastalaí NPM atá ann? Déan cinnte go bhfuil do fhearann ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas NPM ag rith."
+		"defaultMessage": "Tá freastalaí aimsithe ag an bhfearann seo ach thug sé cód stádais gan choinne {code} ar ais. An é an freastalaí APM atá ann? Déan cinnte go bhfuil do fhearann ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas APM ag rith."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Tá freastalaí aimsithe ag an bhfearann seo ach thug sé sonraí gan choinne ar ais. An é an freastalaí NPM atá ann? Déan cinnte go bhfuil do fhearann ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas NPM ag rith."
+		"defaultMessage": "Tá freastalaí aimsithe ag an bhfearann seo ach thug sé sonraí gan choinne ar ais. An é an freastalaí APM atá ann? Déan cinnte go bhfuil do fhearann ag pointeáil chuig an seoladh IP ina bhfuil d'eispéireas APM ag rith."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Torthaí Tástála"
 	},
 	"certificates.http.warning": {
 		"defaultMessage": "Ní mór na fearainn seo a bheith cumraithe cheana féin chun pointeáil chuig an suiteáil seo."
+	},
+	"certificates.key-type-description": {
+		"defaultMessage": "Eisítear teastais Let's Encrypt i gcónaí le heochair ECDSA P-384 agus athnuann Angie go huathoibríoch iad."
+	},
+	"certificates.key-type-ecdsa": {
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "le Let's Encrypt"
@@ -344,9 +341,6 @@
 	"expires.on": {
 		"defaultMessage": "Éagaíonn: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Forc mé ar Github"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blocáil Easnaimh Choitianta"
 	},
@@ -388,12 +382,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Logáil isteach i do chuntas"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Cumraíocht Nginx Saincheaptha"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Cuir isteach do chumraíocht saincheaptha Nginx anseo ar do phriacal féin!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Níl rochtain agat chun seo a fheiceáil."
@@ -579,7 +567,7 @@
 		"defaultMessage": "Leathanach Comhghairdeas"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Cad atá le taispeáint nuair a bhuaileann óstach anaithnid Nginx"
+		"defaultMessage": "Cad atá le taispeáint nuair a bhuaileann óstach anaithnid Angie"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "HTML saincheaptha"
@@ -628,9 +616,6 @@
 	},
 	"test": {
 		"defaultMessage": "Tástáil"
-	},
-	"update-available": {
-		"defaultMessage": "Nuashonrú ar Fáil: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Úsáideoir"

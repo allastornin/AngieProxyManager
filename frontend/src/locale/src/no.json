@@ -131,6 +131,12 @@
 	"action.view-details": {
 		"defaultMessage": "Vis detaljer"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Egendefinert Angie-konfigurasjon"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Skriv inn din egendefinerte Angie-konfigurasjon her på egen risiko!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Revisjonslogger"
 	},
@@ -179,47 +185,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Nøkkelfiler beskyttet med passordfrase støttes ikke."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Innhold i legitimasjonsfil"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Deleger underdomenet _acme-challenge for hvert domene (og grunndomenet til hvert wildcard) til denne serveren med en NS-post, for eksempel:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Denne pluginen krever en konfigurasjonsfil som inneholder en API-token eller andre legitimasjoner for leverandøren din"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Disse dataene vil bli lagret som ren tekst i databasen og i en fil!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Propageringsekunder"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "La stå tomt for å bruke pluginens standardverdi. Antall sekunder å vente på DNS-propagasjon."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS-leverandør"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Velg en leverandør..."
+	"certificates.dns.port-note": {
+		"defaultMessage": "UDP-port 53 på denne serveren må være tilgjengelig fra internett (publiser 53/udp i Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Denne seksjonen krever noe kunnskap om Certbot og dets DNS-plugins. Vennligst konsulter dokumentasjonen for de respektive pluginene."
+		"defaultMessage": "Angie svarer på DNS-01-utfordringen med sin egen DNS-server. Det trengs ingen API-legitimasjon fra DNS-leverandøren, men DNS må delegeres først."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "Det finnes en server på dette domenet, men det ser ikke ut til å være Nginx Proxy Manager. Vennligst sørg for at domenet ditt peker til IP-en der NPM-instansen kjører."
+		"defaultMessage": "Det finnes en server på dette domenet, men det ser ikke ut til å være Angie Proxy Manager. Vennligst sørg for at domenet ditt peker til IP-en der APM-instansen kjører."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Kunne ikke sjekke tilgjengeligheten på grunn av en kommunikasjonsfeil med site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "Det finnes ingen server tilgjengelig på dette domenet. Vennligst sørg for at domenet ditt eksisterer og peker til IP-en der NPM-instansen kjører, og om nødvendig at port 80 er videresendt i ruteren din."
+		"defaultMessage": "Det finnes ingen server tilgjengelig på dette domenet. Vennligst sørg for at domenet ditt eksisterer og peker til IP-en der APM-instansen kjører, og om nødvendig at port 80 er videresendt i ruteren din."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Serveren din er tilgjengelig, og det bør være mulig å opprette sertifikater."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "Det finnes en server på dette domenet, men den returnerte en uventet statuskode {code}. Er det NPM-serveren? Vennligst sørg for at domenet ditt peker til IP-en der NPM-instansen kjører."
+		"defaultMessage": "Det finnes en server på dette domenet, men den returnerte en uventet statuskode {code}. Er det APM-serveren? Vennligst sørg for at domenet ditt peker til IP-en der APM-instansen kjører."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "Det finnes en server på dette domenet, men den returnerte uventet data. Er det NPM-serveren? Vennligst sørg for at domenet ditt peker til IP-en der NPM-instansen kjører."
+		"defaultMessage": "Det finnes en server på dette domenet, men den returnerte uventet data. Er det APM-serveren? Vennligst sørg for at domenet ditt peker til IP-en der APM-instansen kjører."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Testresultater"
@@ -231,13 +222,10 @@
 		"defaultMessage": "Nøkkeltype"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA er bredt kompatibel, ECDSA er raskere og mer sikker, men støttes kanskje ikke av eldre systemer"
+		"defaultMessage": "Let's Encrypt-sertifikater utstedes alltid med en ECDSA P-384-nøkkel og fornyes automatisk av Angie."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "med Let's Encrypt"
@@ -419,9 +407,6 @@
 	"expires.on": {
 		"defaultMessage": "Utløper: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork meg på Github"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blokker vanlige utnyttelser"
 	},
@@ -478,12 +463,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Logg på kontoen din"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Egendefinert Nginx-konfigurasjon"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Skriv inn din egendefinerte Nginx-konfigurasjon her på egen risiko!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "Du har ikke tilgang til å se dette."
@@ -669,7 +648,7 @@
 		"defaultMessage": "Gratulerer-side"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Hva som skal vises når Nginx treffes med en ukjent vert"
+		"defaultMessage": "Hva som skal vises når Angie treffes med en ukjent vert"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Egendefinert HTML"
@@ -718,9 +697,6 @@
 	},
 	"test": {
 		"defaultMessage": "Test"
-	},
-	"update-available": {
-		"defaultMessage": "Oppdatering tilgjengelig: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Bruker"

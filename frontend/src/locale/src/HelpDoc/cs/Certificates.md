@@ -1,25 +1,27 @@
 ## Pomoc s certifikáty
 
+Certifikáty Let's Encrypt získává a obnovuje vestavěný modul ACME serveru Angie. Vždy
+používají klíč ECDSA P-384 a obnovují se automaticky přibližně 30 dní před
+vypršením platnosti.
+
 ### Certifikát HTTP
 
 Certifikát ověřený prostřednictvím protokolu HTTP znamená, že servery Let's Encrypt se
-pokusí připojit k vašim doménám přes protokol HTTP (nikoli HTTPS!) a v případě úspěchu
-vydají váš certifikát.
+pokusí připojit k vašim doménám přes protokol HTTP (nikoli HTTPS!) na portu 80 a v případě
+úspěchu vydají váš certifikát. Na tyto požadavky odpovídá přímo Angie.
 
-Pro tuto metodu budete muset mít pro své domény vytvořeného _Proxy Host_, který
-je přístupný přes HTTP a směruje na tuto instalaci Nginx. Po vydání certifikátu
-můžete změnit _Proxy Host_ tak, aby tento certifikát používal i pro HTTPS
-připojení. _Proxy Host_ však bude stále potřeba nakonfigurovat pro přístup přes HTTP,
-aby se certifikát mohl obnovit.
+Pro tuto metodu musí vaše domény směřovat na tento server a port 80 musí být
+dostupný z internetu. _Proxy Host_ není potřeba vytvářet předem a hosty
+s vynuceným HTTPS fungují dál.
 
 Tento proces _nepodporuje_ domény se zástupnými znaky.
 
 ### Certifikát DNS
 
-Certifikát ověřený DNS vyžaduje použití pluginu DNS Provider. Tento DNS
-Provider se použije na vytvoření dočasných záznamů ve vaší doméně a poté Let's
-Encrypt ověří tyto záznamy, aby se ujistil, že jste vlastníkem, a pokud bude úspěšný,
-vydá váš certifikát.
+Certifikát ověřený DNS potvrzuje vestavěný DNS server Angie, takže není potřeba
+účet ani API klíče u poskytovatele DNS. Delegujte subdoménu `_acme-challenge` každé
+domény na tento server pomocí záznamu NS a ujistěte se, že UDP port 53 tohoto
+serveru je dostupný z internetu.
 
 Před požádáním o tento typ certifikátu není potřeba vytvořit _Proxy Host_.
 Není také potřeba mít _Proxy Host_ nakonfigurovaný pro přístup HTTP.

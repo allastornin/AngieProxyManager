@@ -1,9 +1,9 @@
 {
 	"openapi": "3.1.0",
 	"info": {
-		"title": "Nginx Proxy Manager API",
+		"title": "Angie Proxy Manager API",
 		"version": "2.x.x",
-		"description": "This is the official API documentation for Nginx Proxy Manager.\n\nMost endpoints require authentication via Bearer Token (JWT). You can generate a token by logging in via the `POST /tokens` endpoint.\n\nFor more information, visit the [Nginx Proxy Manager Documentation](https://nginxproxymanager.com)."
+		"description": "API documentation for Angie Proxy Manager.\n\nMost endpoints require authentication via Bearer Token (JWT). You can generate a token by logging in via the `POST /tokens` endpoint."
 	},
 	"servers": [
 		{
@@ -95,185 +95,180 @@
 				"$ref": "./paths/logs/tail/get.json"
 			}
 		},
-		"/nginx/access-lists": {
+		"/angie/access-lists": {
 			"get": {
-				"$ref": "./paths/nginx/access-lists/get.json"
+				"$ref": "./paths/angie/access-lists/get.json"
 			},
 			"post": {
-				"$ref": "./paths/nginx/access-lists/post.json"
+				"$ref": "./paths/angie/access-lists/post.json"
 			}
 		},
-		"/nginx/access-lists/{listID}": {
+		"/angie/access-lists/{listID}": {
 			"get": {
-				"$ref": "./paths/nginx/access-lists/listID/get.json"
+				"$ref": "./paths/angie/access-lists/listID/get.json"
 			},
 			"put": {
-				"$ref": "./paths/nginx/access-lists/listID/put.json"
+				"$ref": "./paths/angie/access-lists/listID/put.json"
 			},
 			"delete": {
-				"$ref": "./paths/nginx/access-lists/listID/delete.json"
+				"$ref": "./paths/angie/access-lists/listID/delete.json"
 			}
 		},
-		"/nginx/certificates": {
+		"/angie/certificates": {
 			"get": {
-				"$ref": "./paths/nginx/certificates/get.json"
+				"$ref": "./paths/angie/certificates/get.json"
 			},
 			"post": {
-				"$ref": "./paths/nginx/certificates/post.json"
+				"$ref": "./paths/angie/certificates/post.json"
 			}
 		},
-		"/nginx/certificates/dns-providers": {
-			"get": {
-				"$ref": "./paths/nginx/certificates/dns-providers/get.json"
-			}
-		},
-		"/nginx/certificates/validate": {
+		"/angie/certificates/validate": {
 			"post": {
-				"$ref": "./paths/nginx/certificates/validate/post.json"
+				"$ref": "./paths/angie/certificates/validate/post.json"
 			}
 		},
-		"/nginx/certificates/test-http": {
+		"/angie/certificates/test-http": {
 			"post": {
-				"$ref": "./paths/nginx/certificates/test-http/post.json"
+				"$ref": "./paths/angie/certificates/test-http/post.json"
 			}
 		},
-		"/nginx/certificates/{certID}": {
+		"/angie/certificates/{certID}": {
 			"get": {
-				"$ref": "./paths/nginx/certificates/certID/get.json"
+				"$ref": "./paths/angie/certificates/certID/get.json"
 			},
 			"delete": {
-				"$ref": "./paths/nginx/certificates/certID/delete.json"
+				"$ref": "./paths/angie/certificates/certID/delete.json"
 			}
 		},
-		"/nginx/certificates/{certID}/download": {
+		"/angie/certificates/{certID}/download": {
 			"get": {
-				"$ref": "./paths/nginx/certificates/certID/download/get.json"
+				"$ref": "./paths/angie/certificates/certID/download/get.json"
 			}
 		},
-		"/nginx/certificates/{certID}/renew": {
+		"/angie/certificates/{certID}/renew": {
 			"post": {
-				"$ref": "./paths/nginx/certificates/certID/renew/post.json"
+				"$ref": "./paths/angie/certificates/certID/renew/post.json"
 			}
 		},
-		"/nginx/certificates/{certID}/upload": {
+		"/angie/certificates/{certID}/upload": {
 			"post": {
-				"$ref": "./paths/nginx/certificates/certID/upload/post.json"
+				"$ref": "./paths/angie/certificates/certID/upload/post.json"
 			}
 		},
-		"/nginx/proxy-hosts": {
+		"/angie/proxy-hosts": {
 			"get": {
-				"$ref": "./paths/nginx/proxy-hosts/get.json"
+				"$ref": "./paths/angie/proxy-hosts/get.json"
 			},
 			"post": {
-				"$ref": "./paths/nginx/proxy-hosts/post.json"
+				"$ref": "./paths/angie/proxy-hosts/post.json"
 			}
 		},
-		"/nginx/proxy-hosts/{hostID}": {
+		"/angie/proxy-hosts/{hostID}": {
 			"get": {
-				"$ref": "./paths/nginx/proxy-hosts/hostID/get.json"
+				"$ref": "./paths/angie/proxy-hosts/hostID/get.json"
 			},
 			"put": {
-				"$ref": "./paths/nginx/proxy-hosts/hostID/put.json"
+				"$ref": "./paths/angie/proxy-hosts/hostID/put.json"
 			},
 			"delete": {
-				"$ref": "./paths/nginx/proxy-hosts/hostID/delete.json"
+				"$ref": "./paths/angie/proxy-hosts/hostID/delete.json"
 			}
 		},
-		"/nginx/proxy-hosts/{hostID}/enable": {
+		"/angie/proxy-hosts/{hostID}/enable": {
 			"post": {
-				"$ref": "./paths/nginx/proxy-hosts/hostID/enable/post.json"
+				"$ref": "./paths/angie/proxy-hosts/hostID/enable/post.json"
 			}
 		},
-		"/nginx/proxy-hosts/{hostID}/disable": {
+		"/angie/proxy-hosts/{hostID}/disable": {
 			"post": {
-				"$ref": "./paths/nginx/proxy-hosts/hostID/disable/post.json"
+				"$ref": "./paths/angie/proxy-hosts/hostID/disable/post.json"
 			}
 		},
-		"/nginx/redirection-hosts": {
+		"/angie/redirection-hosts": {
 			"get": {
-				"$ref": "./paths/nginx/redirection-hosts/get.json"
+				"$ref": "./paths/angie/redirection-hosts/get.json"
 			},
 			"post": {
-				"$ref": "./paths/nginx/redirection-hosts/post.json"
+				"$ref": "./paths/angie/redirection-hosts/post.json"
 			}
 		},
-		"/nginx/redirection-hosts/{hostID}": {
+		"/angie/redirection-hosts/{hostID}": {
 			"get": {
-				"$ref": "./paths/nginx/redirection-hosts/hostID/get.json"
+				"$ref": "./paths/angie/redirection-hosts/hostID/get.json"
 			},
 			"put": {
-				"$ref": "./paths/nginx/redirection-hosts/hostID/put.json"
+				"$ref": "./paths/angie/redirection-hosts/hostID/put.json"
 			},
 			"delete": {
-				"$ref": "./paths/nginx/redirection-hosts/hostID/delete.json"
+				"$ref": "./paths/angie/redirection-hosts/hostID/delete.json"
 			}
 		},
-		"/nginx/redirection-hosts/{hostID}/enable": {
+		"/angie/redirection-hosts/{hostID}/enable": {
 			"post": {
-				"$ref": "./paths/nginx/redirection-hosts/hostID/enable/post.json"
+				"$ref": "./paths/angie/redirection-hosts/hostID/enable/post.json"
 			}
 		},
-		"/nginx/redirection-hosts/{hostID}/disable": {
+		"/angie/redirection-hosts/{hostID}/disable": {
 			"post": {
-				"$ref": "./paths/nginx/redirection-hosts/hostID/disable/post.json"
+				"$ref": "./paths/angie/redirection-hosts/hostID/disable/post.json"
 			}
 		},
-		"/nginx/dead-hosts": {
+		"/angie/dead-hosts": {
 			"get": {
-				"$ref": "./paths/nginx/dead-hosts/get.json"
+				"$ref": "./paths/angie/dead-hosts/get.json"
 			},
 			"post": {
-				"$ref": "./paths/nginx/dead-hosts/post.json"
+				"$ref": "./paths/angie/dead-hosts/post.json"
 			}
 		},
-		"/nginx/dead-hosts/{hostID}": {
+		"/angie/dead-hosts/{hostID}": {
 			"get": {
-				"$ref": "./paths/nginx/dead-hosts/hostID/get.json"
+				"$ref": "./paths/angie/dead-hosts/hostID/get.json"
 			},
 			"put": {
-				"$ref": "./paths/nginx/dead-hosts/hostID/put.json"
+				"$ref": "./paths/angie/dead-hosts/hostID/put.json"
 			},
 			"delete": {
-				"$ref": "./paths/nginx/dead-hosts/hostID/delete.json"
+				"$ref": "./paths/angie/dead-hosts/hostID/delete.json"
 			}
 		},
-		"/nginx/dead-hosts/{hostID}/enable": {
+		"/angie/dead-hosts/{hostID}/enable": {
 			"post": {
-				"$ref": "./paths/nginx/dead-hosts/hostID/enable/post.json"
+				"$ref": "./paths/angie/dead-hosts/hostID/enable/post.json"
 			}
 		},
-		"/nginx/dead-hosts/{hostID}/disable": {
+		"/angie/dead-hosts/{hostID}/disable": {
 			"post": {
-				"$ref": "./paths/nginx/dead-hosts/hostID/disable/post.json"
+				"$ref": "./paths/angie/dead-hosts/hostID/disable/post.json"
 			}
 		},
-		"/nginx/streams": {
+		"/angie/streams": {
 			"get": {
-				"$ref": "./paths/nginx/streams/get.json"
+				"$ref": "./paths/angie/streams/get.json"
 			},
 			"post": {
-				"$ref": "./paths/nginx/streams/post.json"
+				"$ref": "./paths/angie/streams/post.json"
 			}
 		},
-		"/nginx/streams/{streamID}": {
+		"/angie/streams/{streamID}": {
 			"get": {
-				"$ref": "./paths/nginx/streams/streamID/get.json"
+				"$ref": "./paths/angie/streams/streamID/get.json"
 			},
 			"put": {
-				"$ref": "./paths/nginx/streams/streamID/put.json"
+				"$ref": "./paths/angie/streams/streamID/put.json"
 			},
 			"delete": {
-				"$ref": "./paths/nginx/streams/streamID/delete.json"
+				"$ref": "./paths/angie/streams/streamID/delete.json"
 			}
 		},
-		"/nginx/streams/{streamID}/enable": {
+		"/angie/streams/{streamID}/enable": {
 			"post": {
-				"$ref": "./paths/nginx/streams/streamID/enable/post.json"
+				"$ref": "./paths/angie/streams/streamID/enable/post.json"
 			}
 		},
-		"/nginx/streams/{streamID}/disable": {
+		"/angie/streams/{streamID}/disable": {
 			"post": {
-				"$ref": "./paths/nginx/streams/streamID/disable/post.json"
+				"$ref": "./paths/angie/streams/streamID/disable/post.json"
 			}
 		},
 		"/reports/hosts": {
@@ -310,11 +305,6 @@
 		"/tokens/2fa": {
 			"post": {
 				"$ref": "./paths/tokens/2fa/post.json"
-			}
-		},
-		"/version/check": {
-			"get": {
-				"$ref": "./paths/version/check/get.json"
 			}
 		},
 		"/users": {

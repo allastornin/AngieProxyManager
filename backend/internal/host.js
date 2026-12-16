@@ -7,7 +7,7 @@ import redirectionHostModel from "../models/redirection_host.js";
 
 const internalHost = {
 	/**
-	 * Only admins may set or change advanced_config (raw nginx config). Throws for anyone else.
+	 * Only admins may set or change advanced_config (raw angie config). Throws for anyone else.
 	 * On create (no `row`), any non-empty advanced_config is refused, including on locations.
 	 * On update, the host's advanced_config must be unchanged (or omitted), and locations must
 	 * only carry advanced configs the host already has (see assertLocationAdvancedConfigUnchanged).
@@ -180,7 +180,7 @@ const internalHost = {
 		};
 
 		// No relations are eager-loaded here: this scans every host just to match domains, and
-		// the few that match are rendered through internalNginx.generateConfig(), which loads
+		// the few that match are rendered through internalAngie.generateConfig(), which loads
 		// their certificate and access list itself (loadRenderRelations).
 		const proxyRes = await proxyHostModel.query().where("is_deleted", 0);
 		responseObject.proxy_hosts = internalHost._getHostsWithDomains(proxyRes, domainNames);

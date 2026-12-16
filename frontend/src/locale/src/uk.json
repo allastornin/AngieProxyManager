@@ -134,6 +134,12 @@
 	"action.view-details": {
 		"defaultMessage": "Переглянути відомості"
 	},
+	"angie-config.label": {
+		"defaultMessage": "Власна Angie-конфігурація"
+	},
+	"angie-config.placeholder": {
+		"defaultMessage": "# Введіть тут свою Angie-конфігурацію, будьте обережні!"
+	},
 	"auditlogs": {
 		"defaultMessage": "Журнал аудиту"
 	},
@@ -182,47 +188,32 @@
 	"certificates.custom.warning": {
 		"defaultMessage": "Файли ключів, захищені паролем, не підтримуються."
 	},
-	"certificates.dns.credentials": {
-		"defaultMessage": "Вміст файлу облікових даних"
+	"certificates.dns.delegation": {
+		"defaultMessage": "Для кожного домену (і базового домену кожного підстановчого домену) делегуйте піддомен _acme-challenge на цей сервер NS-записом, наприклад:"
 	},
-	"certificates.dns.credentials-note": {
-		"defaultMessage": "Цей плагін потребує файл конфігурації, що містить API-токен або інші облікові дані вашого провайдера"
-	},
-	"certificates.dns.credentials-warning": {
-		"defaultMessage": "Ці дані зберігатимуться у незашифрованому вигляді в базі даних та файлі!"
-	},
-	"certificates.dns.propagation-seconds": {
-		"defaultMessage": "Очікування поширення (сек.)"
-	},
-	"certificates.dns.propagation-seconds-note": {
-		"defaultMessage": "Залиште порожнім для значення за замовчуванням плагіна. Секунди очікування поширення DNS."
-	},
-	"certificates.dns.provider": {
-		"defaultMessage": "DNS-провайдер"
-	},
-	"certificates.dns.provider.placeholder": {
-		"defaultMessage": "Виберіть провайдера…"
+	"certificates.dns.port-note": {
+		"defaultMessage": "UDP-порт 53 цього сервера має бути доступним з інтернету (опублікуйте 53/udp у Docker)."
 	},
 	"certificates.dns.warning": {
-		"defaultMessage": "Цей розділ потребує знань про Certbot та його DNS-плагіни. Будь ласка, зверніться до документації відповідних плагінів."
+		"defaultMessage": "Angie проходить перевірку DNS-01 за допомогою власного DNS-сервера. API-ключі DNS-провайдера не потрібні, але спершу потрібно делегувати DNS."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "На цьому домені знайдено сервер, але, схоже, це не Nginx Proxy Manager. Переконайтеся, що ваш домен вказує на IP-адресу, де запущено ваш екземпляр NPM."
+		"defaultMessage": "На цьому домені знайдено сервер, але, схоже, це не Angie Proxy Manager. Переконайтеся, що ваш домен вказує на IP-адресу, де запущено ваш екземпляр APM."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Не вдалося перевірити доступність через помилку зв'язку з site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "На цьому домені недоступний сервер. Переконайтеся, що домен існує та вказує на IP-адресу, де запущено ваш екземпляр NPM, і за потреби порт 80 проброшено на вашому роутері."
+		"defaultMessage": "На цьому домені недоступний сервер. Переконайтеся, що домен існує та вказує на IP-адресу, де запущено ваш екземпляр APM, і за потреби порт 80 проброшено на вашому роутері."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Сервер доступний, випуск сертифікатів можливий."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "На цьому домені знайдено сервер, але він повернув неочікуваний статус-код {code}. Це сервер NPM? Переконайтеся, що ваш домен вказує на IP-адресу, де запущено ваш екземпляр NPM."
+		"defaultMessage": "На цьому домені знайдено сервер, але він повернув неочікуваний статус-код {code}. Це сервер APM? Переконайтеся, що ваш домен вказує на IP-адресу, де запущено ваш екземпляр APM."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "На цьому домені знайдено сервер, але він повернув неочікувані дані. Це сервер NPM? Переконайтеся, що ваш домен вказує на IP-адресу, де запущено ваш екземпляр NPM."
+		"defaultMessage": "На цьому домені знайдено сервер, але він повернув неочікувані дані. Це сервер APM? Переконайтеся, що ваш домен вказує на IP-адресу, де запущено ваш екземпляр APM."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Результати перевірки"
@@ -234,13 +225,10 @@
 		"defaultMessage": "Тип ключа"
 	},
 	"certificates.key-type-description": {
-		"defaultMessage": "RSA широко сумісний, ECDSA швидший і безпечніший, але може не підтримуватися старими системами"
+		"defaultMessage": "Сертифікати Let's Encrypt завжди випускаються з ключем ECDSA P-384 і автоматично поновлюються Angie."
 	},
 	"certificates.key-type-ecdsa": {
-		"defaultMessage": "ECDSA 256"
-	},
-	"certificates.key-type-rsa": {
-		"defaultMessage": "RSA 2048"
+		"defaultMessage": "ECDSA P-384 (secp384r1)"
 	},
 	"certificates.request.subtitle": {
 		"defaultMessage": "через Let's Encrypt"
@@ -422,9 +410,6 @@
 	"expires.on": {
 		"defaultMessage": "Закінчується: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Зробити форк на GitHub"
-	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Блокувати відомі експлойти"
 	},
@@ -465,7 +450,7 @@
 		"defaultMessage": "Завантаження…"
 	},
 	"location.advanced-config": {
-		"defaultMessage": "Має власну конфігурацію Nginx"
+		"defaultMessage": "Має власну конфігурацію Angie"
 	},
 	"location.filter": {
 		"defaultMessage": "Фільтрувати за шляхом або призначенням"
@@ -487,12 +472,6 @@
 	},
 	"login.title": {
 		"defaultMessage": "Авторизація"
-	},
-	"nginx-config.label": {
-		"defaultMessage": "Власна Nginx-конфігурація"
-	},
-	"nginx-config.placeholder": {
-		"defaultMessage": "# Введіть тут свою Nginx-конфігурацію, будьте обережні!"
 	},
 	"no-permission-error": {
 		"defaultMessage": "У вас немає доступу для перегляду."
@@ -678,7 +657,7 @@
 		"defaultMessage": "Сторінка привітання"
 	},
 	"settings.default-site.description": {
-		"defaultMessage": "Що показувати, коли Nginx отримує невідомий хост"
+		"defaultMessage": "Що показувати, коли Angie отримує невідомий хост"
 	},
 	"settings.default-site.html": {
 		"defaultMessage": "Власний HTML"
@@ -727,9 +706,6 @@
 	},
 	"test": {
 		"defaultMessage": "Перевірити"
-	},
-	"update-available": {
-		"defaultMessage": "Доступне оновлення: {latestVersion}"
 	},
 	"user": {
 		"defaultMessage": "Користувач"
