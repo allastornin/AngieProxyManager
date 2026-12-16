@@ -1,6 +1,6 @@
 {
 	"name": "angie-proxy-manager",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Web interface for managing Angie proxy hosts and Let's Encrypt certificates",
 	"author": "Viktor Koksharov",
 	"contributors": ["Jamie Curnow <jc@jc21.com>"],
