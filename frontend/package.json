@@ -1,6 +1,6 @@
 {
 	"name": "angie-proxy-manager",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"type": "module",
 	"author": "Viktor Koksharov",
 	"contributors": ["Jamie Curnow <jc@jc21.com>"],
