@@ -118,9 +118,7 @@ const HTTPCertificateModal = EasyModal.create(({ visible, remove }: InnerModalPr
 				{
 					domainNames: [],
 					provider: "letsencrypt",
-					meta: {
-						keyType: "ecdsa",
-					},
+					meta: {},
 				} as any
 			}
 			onSubmit={onSubmit}
