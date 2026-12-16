@@ -56,12 +56,12 @@ docker build -f docker/Dockerfile \
 ## Publishing multi-arch images
 
 ```bash
-docker login ghcr.io -u <github-user>          # token with the write:packages scope
+docker login -u allastor25                     # Docker Hub access token with Read & Write
 docker run --privileged --rm tonistiigi/binfmt --install arm64   # once, to build arm64 on amd64
 ./scripts/ci/frontend-build
 BUILD_VERSION=1.0.0 ./scripts/buildx --push \
-  -t ghcr.io/allastornin/angie-proxy-manager:1.0.0 \
-  -t ghcr.io/allastornin/angie-proxy-manager:latest
+  -t allastor25/angie-proxy-manager:1.0.0 \
+  -t allastor25/angie-proxy-manager:latest
 ```
 
 ## Translations

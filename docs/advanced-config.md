@@ -25,7 +25,7 @@ them as another user; the ownership of the `/data` folder is changed at startup.
 ```yml
 services:
   app:
-    image: ghcr.io/allastornin/angie-proxy-manager:latest
+    image: allastor25/angie-proxy-manager:latest
     environment:
       PUID: 1000
       PGID: 1000
@@ -75,7 +75,7 @@ secrets:
 
 services:
   app:
-    image: ghcr.io/allastornin/angie-proxy-manager:latest
+    image: allastor25/angie-proxy-manager:latest
     environment:
       DB_MYSQL_HOST: "db"
       DB_MYSQL_PORT: 3306

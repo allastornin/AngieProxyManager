@@ -10,7 +10,7 @@ The simplest setup keeps everything in the `/data` volume, including the SQLite 
 ```yml
 services:
   app:
-    image: ghcr.io/allastornin/angie-proxy-manager:latest
+    image: allastor25/angie-proxy-manager:latest
     restart: unless-stopped
     ports:
       # <host-port>:<container-port>
@@ -63,7 +63,7 @@ You provide the database server yourself, for example as another container in th
 ```yml
 services:
   app:
-    image: ghcr.io/allastornin/angie-proxy-manager:latest
+    image: allastor25/angie-proxy-manager:latest
     restart: unless-stopped
     ports:
       - "80:80"
@@ -112,7 +112,7 @@ Database TLS options:
 ```yml
 services:
   app:
-    image: ghcr.io/allastornin/angie-proxy-manager:latest
+    image: allastor25/angie-proxy-manager:latest
     restart: unless-stopped
     ports:
       - "80:80"

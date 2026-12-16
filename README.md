@@ -35,7 +35,7 @@ them, without writing web server configuration by hand.
 ```yml
 services:
   app:
-    image: ghcr.io/allastornin/angie-proxy-manager:latest
+    image: allastor25/angie-proxy-manager:latest
     restart: unless-stopped
     ports:
       - "80:80"       # HTTP, also used for the HTTP-01 challenge
@@ -53,6 +53,9 @@ docker compose up -d
 ```
 
 Open `http://<server>:81` and create the first administrator.
+
+Images for `amd64` and `arm64` are published on Docker Hub as
+[`allastor25/angie-proxy-manager`](https://hub.docker.com/r/allastor25/angie-proxy-manager).
 
 ## Documentation
 

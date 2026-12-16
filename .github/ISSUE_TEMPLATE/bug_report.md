@@ -15,7 +15,7 @@ Are you in the right place?
 -->
 
 **Checklist**
-- Have you reproduced the error with the latest `ghcr.io/allastornin/angie-proxy-manager:latest` image?
+- Have you reproduced the error with the latest `allastor25/angie-proxy-manager:latest` image?
   - Yes / No
 - Have you searched for similar issues (both open and closed)?
   - Yes / No

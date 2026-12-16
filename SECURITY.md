@@ -4,7 +4,7 @@
 
 Only the latest release receives security updates.
 
-Docker images: `ghcr.io/allastornin/angie-proxy-manager:latest` and the version tags.
+Docker images: `allastor25/angie-proxy-manager:latest` and the version tags.
 
 Releases: https://github.com/allastornin/AngieProxyManager/releases
 
