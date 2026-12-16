@@ -7,13 +7,14 @@ import _ from "lodash";
 import moment from "moment";
 import { ProxyAgent } from "proxy-agent";
 import tempWrite from "temp-write";
+import { findAcmeError, isAcmeServerUnreachable } from "../lib/acme-log.js";
 import error from "../lib/error.js";
 import utils from "../lib/utils.js";
 import { debug, ssl as logger } from "../logger.js";
 import certificateModel from "../models/certificate.js";
 import userModel from "../models/user.js";
-import internalAuditLog from "./audit-log.js";
 import internalAngie from "./angie.js";
+import internalAuditLog from "./audit-log.js";
 
 // Angie's acme_client_path (see /etc/angie/angie.conf). Each ACME client keeps
 // account.key, private.key and certificate.pem in its own subdirectory.
@@ -260,9 +261,11 @@ const internalCertificate = {
 			logger.error(`ACME client state for certificate #${certificate.id}: ${JSON.stringify(status)}`);
 		}
 		const reason = internalCertificate.getAcmeErrorFromLog(certificate.id, started);
-		const hint = certificate.meta?.dns_challenge
-			? "Check that _acme-challenge of every domain is delegated (NS) to this server and UDP port 53 is reachable."
-			: "Check that every domain points to this server and port 80 is reachable from the internet.";
+		const hint = isAcmeServerUnreachable(reason)
+			? "Angie could not reach the ACME server: check that this server has outgoing HTTPS access and working DNS, then try again."
+			: certificate.meta?.dns_challenge
+				? "Check that _acme-challenge of every domain is delegated (NS) to this server and UDP port 53 is reachable."
+				: "Check that every domain points to this server and port 80 is reachable from the internet.";
 		const what =
 			status?.state === "failed"
 				? "Angie could not obtain the certificate."
@@ -293,24 +296,7 @@ const internalCertificate = {
 			return null;
 		}
 
-		const sinceSeconds = Math.floor(since / 1000) - 1;
-		for (let i = lines.length - 1; i >= 0; i--) {
-			const line = lines[i];
-			if (!line.includes(`acme_client: "${client}"`) || !/\[(error|crit|alert|emerg)\]/.test(line)) {
-				continue;
-			}
-			// 2026/12/15 22:48:14 [error] 521#521: ACME: <message>, acme_client: "apm_2"
-			const match = line.match(/^(\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}) \[\w+\] [^:]+: (.*?), acme_client: /);
-			if (!match) {
-				continue;
-			}
-			const at = moment(match[1], "YYYY/MM/DD HH:mm:ss");
-			if (at.isValid() && at.unix() < sinceSeconds) {
-				break;
-			}
-			return match[2].slice(0, 500);
-		}
-		return null;
+		return findAcmeError(lines, client, since);
 	},
 
 	/**
@@ -326,7 +312,8 @@ const internalCertificate = {
 		});
 		const dir = internalCertificate.getAcmeCertDir(certificate.id);
 		try {
-			fs.rmSync(dir, { recursive: true, force: true });
+			// Angie's old workers may still be writing here right after the reload
+			fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 			return [];
 		} catch (err) {
 			logger.error(`Could not remove ${dir}: ${err.message}`);
